@@ -144,9 +144,37 @@ const Progress = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">Lịch sử & tiến triển</h1>
-        <p className="text-slate-600">Theo dõi xu hướng phục hồi theo thời gian</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Lịch sử & tiến triển</h1>
+          <p className="text-slate-600">
+            Theo dõi xu hướng phục hồi theo thời gian
+            <span className="text-xs text-slate-500 ml-2">
+              Cập nhật: {lastUpdated.toLocaleTimeString('vi-VN')}
+            </span>
+          </p>
+        </div>
+        <div className="flex items-center space-x-3">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={fetchProgressData}
+            disabled={isLoading}
+            className="flex items-center space-x-2"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            <span>Cập nhật</span>
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => window.location.href = '/profile'}
+            className="flex items-center space-x-2"
+          >
+            <User className="h-4 w-4" />
+            <span>Cập nhật hồ sơ</span>
+          </Button>
+        </div>
       </div>
 
       {/* Summary Cards */}
