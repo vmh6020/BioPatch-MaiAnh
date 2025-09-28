@@ -61,6 +61,44 @@ const Alerts = () => {
   const activeAlerts = alerts.filter(alert => !alert.resolved);
   const resolvedAlerts = alerts.filter(alert => alert.resolved);
 
+  const handleSaveSettings = async () => {
+    try {
+      // Save settings to backend
+      const response = await fetch('/api/profile', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          user_id: 'default-user',
+          alert_settings: alertSettings,
+          last_updated: new Date().toISOString()
+        })
+      });
+
+      if (response.ok) {
+        setIsEditingSettings(false);
+        setLastSaved(new Date());
+        // Show success feedback
+        alert('Cài đặt đã được lưu thành công!');
+      }
+    } catch (error) {
+      console.error('Error saving settings:', error);
+      alert('Lỗi khi lưu cài đặt. Vui lòng thử lại.');
+    }
+  };
+
+  const handleEditSettings = () => {
+    setIsEditingSettings(true);
+  };
+
+  const handleSettingChange = (key, value) => {
+    setAlertSettings(prev => ({
+      ...prev,
+      [key]: value
+    }));
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
