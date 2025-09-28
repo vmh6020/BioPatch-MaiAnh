@@ -278,7 +278,7 @@ const Progress = () => {
               </CardHeader>
               <CardContent>
                 <SimpleBarChart 
-                  data={mockProgressData.weeklyTrend}
+                  data={progressData.weeklyTrend}
                   dataKey="painLevel"
                   color="bg-red-500"
                   label="Mức đau (0-10)"
