@@ -11,6 +11,7 @@ import PainLevelDialog from '../components/PainLevelDialog';
 import EnhancedAlertCard from '../components/EnhancedAlertCard';
 
 const Home = () => {
+  const navigate = useNavigate();
   const [alerts, setAlerts] = useState(mockAlerts);
 
   const getScoreColor = (score) => {
