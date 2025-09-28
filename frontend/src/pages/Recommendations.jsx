@@ -382,6 +382,13 @@ const Recommendations = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Exercise Modal */}
+      <ExerciseModal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        exercise={selectedExercise}
+      />
     </div>
   );
 };
