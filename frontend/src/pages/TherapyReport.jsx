@@ -120,7 +120,7 @@ const TherapyReport = () => {
             <Activity className="h-4 w-4 text-red-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockTherapyReport.tensMinutes} phút</div>
+            <div className="text-2xl font-bold">{reportData.tensMinutes} phút</div>
             <p className="text-xs text-slate-600">{tensPercentage.toFixed(1)}% tổng thời gian</p>
           </CardContent>
         </Card>
