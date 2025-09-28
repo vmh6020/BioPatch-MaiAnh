@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { Badge } from '../components/ui/badge';
 import { Activity, Thermometer, Zap, AlertCircle } from 'lucide-react';
 import { mockEMGData, mockTemperatureData, mockActivityData } from '../mock';
+import InteractiveChart from '../components/InteractiveChart';
 
 const Insights = () => {
   const [selectedTimeRange, setSelectedTimeRange] = useState('24h');
