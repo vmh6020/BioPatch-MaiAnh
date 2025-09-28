@@ -87,6 +87,118 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+# BioPatch specific endpoints
+
+@api_router.post("/vitals")
+async def record_vital_signs(vitals: UserVitalSigns):
+    """Record vital signs data from BioPatch device"""
+    try:
+        vitals_dict = vitals.dict()
+        result = await db.vital_signs.insert_one(vitals_dict)
+        return {"message": "Vital signs recorded successfully", "id": str(result.inserted_id)}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to record vital signs: {str(e)}")
+
+@api_router.get("/vitals/latest/{user_id}")
+async def get_latest_vitals(user_id: str):
+    """Get latest vital signs for a user"""
+    try:
+        latest_vitals = await db.vital_signs.find_one(
+            {"user_id": user_id},
+            sort=[("timestamp", -1)]
+        )
+        if not latest_vitals:
+            return {"message": "No vital signs found"}
+        
+        # Convert ObjectId to string for JSON serialization
+        latest_vitals["_id"] = str(latest_vitals["_id"])
+        return latest_vitals
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get vital signs: {str(e)}")
+
+@api_router.post("/sessions")
+async def create_therapy_session(session: TherapySession):
+    """Create a new therapy session"""
+    try:
+        session_dict = session.dict()
+        result = await db.therapy_sessions.insert_one(session_dict)
+        return {"message": "Therapy session created", "id": str(result.inserted_id)}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to create session: {str(e)}")
+
+@api_router.get("/sessions/{user_id}")
+async def get_user_sessions(user_id: str):
+    """Get therapy sessions for a user"""
+    try:
+        sessions = await db.therapy_sessions.find({"user_id": user_id}).to_list(100)
+        # Convert ObjectIds to strings
+        for session in sessions:
+            session["_id"] = str(session["_id"])
+        return sessions
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get sessions: {str(e)}")
+
+@api_router.post("/recommendations/{user_id}")
+async def get_ai_recommendations(user_id: str, request: AIRecommendationRequest):
+    """Generate AI-powered recommendations based on user data"""
+    try:
+        # Prepare user data for AI analysis
+        user_data = request.dict()
+        user_data['user_id'] = user_id
+        
+        # Get AI recommendations
+        recommendations = await ai_service.generate_recommendations(user_data)
+        
+        # Store recommendations in database for tracking
+        recommendation_record = {
+            "user_id": user_id,
+            "timestamp": datetime.utcnow(),
+            "recommendations": recommendations,
+            "user_data_snapshot": user_data
+        }
+        await db.ai_recommendations.insert_one(recommendation_record)
+        
+        return recommendations
+    except Exception as e:
+        logger.error(f"Failed to generate AI recommendations: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to generate recommendations: {str(e)}")
+
+@api_router.get("/analytics/{user_id}")
+async def get_user_analytics(user_id: str):
+    """Get analytics data for dashboard"""
+    try:
+        # Get recent vital signs (last 24 hours)
+        recent_vitals = await db.vital_signs.find(
+            {"user_id": user_id}
+        ).sort("timestamp", -1).limit(24).to_list(24)
+        
+        # Get recent sessions
+        recent_sessions = await db.therapy_sessions.find(
+            {"user_id": user_id}
+        ).sort("start_time", -1).limit(10).to_list(10)
+        
+        # Calculate recovery metrics
+        recovery_data = {
+            "current_score": 78,  # Placeholder - calculate based on real data
+            "daily_improvement": 15,
+            "status": "improving"
+        }
+        
+        # Convert ObjectIds to strings
+        for vital in recent_vitals:
+            vital["_id"] = str(vital["_id"])
+        for session in recent_sessions:
+            session["_id"] = str(session["_id"])
+            
+        return {
+            "recovery_data": recovery_data,
+            "recent_vitals": recent_vitals,
+            "recent_sessions": recent_sessions,
+            "last_updated": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get analytics: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
