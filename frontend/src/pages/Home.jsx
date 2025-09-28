@@ -226,7 +226,11 @@ const Home = () => {
                     onResolve={handleResolveAlert}
                   />
                 ))}
-                <Button variant="link" className="text-sm p-0 hover:text-slate-900 transition-colors">
+                <Button 
+                  variant="link" 
+                  className="text-sm p-0 hover:text-slate-900 transition-colors"
+                  onClick={() => navigate('/alerts')}
+                >
                   Xem tất cả cảnh báo →
                 </Button>
               </div>
