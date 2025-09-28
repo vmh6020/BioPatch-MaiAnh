@@ -306,6 +306,113 @@ async def update_pain_level(request: UpdatePainLevelRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to update pain level: {str(e)}")
 
+@api_router.post("/sessions/{session_id}/complete")
+async def complete_therapy_session(session_id: str, effectiveness: Optional[int] = None):
+    """Complete a therapy session and update analytics data"""
+    try:
+        # Update session completion
+        update_data = {
+            "completed": True,
+            "end_time": datetime.utcnow(),
+            "effectiveness": effectiveness
+        }
+        
+        session_result = await db.therapy_sessions.update_one(
+            {"id": session_id},
+            {"$set": update_data}
+        )
+        
+        if session_result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Session not found")
+        
+        # Get the session details to update user data
+        session = await db.therapy_sessions.find_one({"id": session_id})
+        if session:
+            # Calculate duration
+            if session.get("end_time") and session.get("start_time"):
+                duration = (session["end_time"] - session["start_time"]).total_seconds() / 60
+                await db.therapy_sessions.update_one(
+                    {"id": session_id},
+                    {"$set": {"duration": int(duration)}}
+                )
+            
+            # Update analytics data (trigger real-time chart updates)
+            await _update_real_time_analytics(session["user_id"], session)
+        
+        return {
+            "message": "Therapy session completed successfully",
+            "session_id": session_id,
+            "effectiveness": effectiveness
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to complete session: {str(e)}")
+
+async def _update_real_time_analytics(user_id: str, session: dict):
+    """Update real-time analytics after therapy completion"""
+    # This would typically update EMG, temperature data based on session
+    # For now, we'll create sample updates
+    
+    # Add new data points to EMG and temperature collections
+    current_time = datetime.utcnow()
+    
+    # Sample EMG update (reduced values after therapy)
+    emg_update = {
+        "user_id": user_id,
+        "time": current_time.strftime("%H:%M"),
+        "value": 35.2,  # Lower value after therapy
+        "peak": False,
+        "session_id": session["id"],
+        "timestamp": current_time
+    }
+    await db.emg_data.insert_one(emg_update)
+    
+    # Sample temperature update (reduced inflammation)
+    temp_update = {
+        "user_id": user_id,
+        "time": current_time.strftime("%H:%M"),
+        "temperature": 36.8,  # Reduced temperature
+        "inflammation": "low",
+        "session_id": session["id"],
+        "timestamp": current_time
+    }
+    await db.temperature_data.insert_one(temp_update)
+
+@api_router.get("/insights/{user_id}")
+async def get_insights_data(user_id: str):
+    """Get updated insights data including EMG, temperature, and activity"""
+    try:
+        # Get EMG data (last 24 hours or latest 20 points)
+        emg_data = await db.emg_data.find(
+            {"user_id": user_id}
+        ).sort("timestamp", -1).limit(20).to_list(20)
+        
+        # Get temperature data
+        temp_data = await db.temperature_data.find(
+            {"user_id": user_id}
+        ).sort("timestamp", -1).limit(20).to_list(20)
+        
+        # Get activity data
+        activity_data = await db.therapy_sessions.find(
+            {"user_id": user_id}
+        ).sort("start_time", -1).limit(20).to_list(20)
+        
+        # Convert ObjectIds to strings and reverse for chronological order
+        for item in emg_data:
+            item["_id"] = str(item["_id"])
+        for item in temp_data:
+            item["_id"] = str(item["_id"])
+        for item in activity_data:
+            item["_id"] = str(item["_id"])
+        
+        return {
+            "emg_data": list(reversed(emg_data)),
+            "temperature_data": list(reversed(temp_data)),
+            "activity_data": list(reversed(activity_data)),
+            "last_updated": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get insights data: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
