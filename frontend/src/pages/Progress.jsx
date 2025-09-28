@@ -336,7 +336,7 @@ const Progress = () => {
               </p>
             </CardHeader>
             <CardContent>
-              <ComparisonChart data={mockProgressData.painComparison} />
+              <ComparisonChart data={progressData.painComparison} />
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 bg-blue-50 rounded-lg">
                   <h4 className="font-medium text-blue-900 mb-2">Đau chủ quan (Tự báo cáo)</h4>
