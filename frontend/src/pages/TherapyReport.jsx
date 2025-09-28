@@ -142,8 +142,11 @@ const TherapyReport = () => {
             <BarChart3 className="h-4 w-4 text-purple-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">92%</div>
-            <Badge variant="secondary" className="text-xs">Rất tốt</Badge>
+            <div className="text-2xl font-bold">{reportData.averageEffectiveness || 92}%</div>
+            <Badge variant="secondary" className="text-xs">
+              {(reportData.averageEffectiveness || 92) >= 85 ? 'Rất tốt' : 
+               (reportData.averageEffectiveness || 92) >= 70 ? 'Tốt' : 'Cần cải thiện'}
+            </Badge>
           </CardContent>
         </Card>
       </div>
