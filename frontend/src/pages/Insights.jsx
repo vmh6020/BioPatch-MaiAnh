@@ -412,37 +412,6 @@ const Insights = () => {
             </CardHeader>
             <CardContent>
               <EMGChart data={emgData} />
-              <div className="mt-4 p-3 bg-slate-50 rounded-lg">
-                <h4 className="font-medium text-slate-800 mb-2">Biểu đồ nhiệt độ viêm</h4>
-                <div className="grid grid-cols-8 gap-1 mb-2">
-                  {Array.from({ length: 64 }, (_, i) => {
-                    const intensity = Math.sin(i * 0.3) * 50 + Math.random() * 30 + 30;
-                    return (
-                      <div
-                        key={i}
-                        className="aspect-square rounded-sm"
-                        style={{
-                          backgroundColor: `rgba(${Math.floor(intensity * 2.55)}, ${Math.floor((100 - intensity) * 1.5)}, 0, 0.8)`
-                        }}
-                      ></div>
-                    );
-                  })}
-                </div>
-                <div className="flex justify-between text-xs text-slate-600">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-4 h-4 bg-green-200 rounded shadow-sm"></div>
-                    <span>Viêm nhẹ</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-4 h-4 bg-yellow-200 rounded shadow-sm"></div>
-                    <span>Viêm trung bình</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-4 h-4 bg-red-200 rounded shadow-sm"></div>
-                    <span>Viêm cao</span>
-                  </div>
-                </div>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>
