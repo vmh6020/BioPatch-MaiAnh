@@ -8,6 +8,19 @@ import { mockAlerts } from '../mock';
 
 const Alerts = () => {
   const [alerts, setAlerts] = useState(mockAlerts);
+  const [alertSettings, setAlertSettings] = useState({
+    heartRateMax: 120,
+    temperatureWarning: 38.5,
+    emgHigh: 100,
+    skinResistanceLow: 5,
+    batteryLow: 15,
+    signalLoss: 30,
+    soundAlerts: true,
+    emailAlerts: false,
+    smsAlerts: false
+  });
+  const [isEditingSettings, setIsEditingSettings] = useState(true);
+  const [lastSaved, setLastSaved] = useState(null);
 
   const getAlertIcon = (type) => {
     switch (type) {
