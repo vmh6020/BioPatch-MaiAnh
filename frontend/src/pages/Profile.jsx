@@ -280,43 +280,277 @@ const Profile = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-4 bg-red-50 rounded-lg">
-                  <h4 className="font-medium text-red-900 mb-3">Cài đặt TENS</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>Tần số ưa thích:</span>
-                      <span className="font-medium">80-100 Hz</span>
+              {/* TENS Settings */}
+              <Card className="border-red-200">
+                <CardHeader className="bg-red-50">
+                  <CardTitle className="text-red-900 text-lg">Cài đặt TENS</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 pt-6">
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Tần số (Hz)</Label>
+                        <span className="text-sm font-medium text-red-700">
+                          {isEditing ? profile.profileSettings?.tens?.frequency || 85 : mockUserProfile.profileSettings.tens.frequency} Hz
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.tens?.frequency || 85]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              tens: { ...profile.profileSettings?.tens, frequency: value }
+                            }
+                          })}
+                          max={150}
+                          min={50}
+                          step={5}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-red-200 h-2 rounded">
+                          <div 
+                            className="bg-red-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${(mockUserProfile.profileSettings.tens.frequency / 150) * 100}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>50 Hz</span>
+                        <span>150 Hz</span>
+                      </div>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Cường độ tối đa:</span>
-                      <span className="font-medium">70%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Thời gian phiên:</span>
-                      <span className="font-medium">20-30 phút</span>
-                    </div>
-                  </div>
-                </div>
 
-                <div className="p-4 bg-green-50 rounded-lg">
-                  <h4 className="font-medium text-green-900 mb-3">Cài đặt Microcurrent</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>Tần số ưa thích:</span>
-                      <span className="font-medium">0.5-100 Hz</span>
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Cường độ (%)</Label>
+                        <span className="text-sm font-medium text-red-700">
+                          {isEditing ? profile.profileSettings?.tens?.intensity || 65 : mockUserProfile.profileSettings.tens.intensity}%
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.tens?.intensity || 65]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              tens: { ...profile.profileSettings?.tens, intensity: value }
+                            }
+                          })}
+                          max={100}
+                          min={10}
+                          step={5}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-red-200 h-2 rounded">
+                          <div 
+                            className="bg-red-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${mockUserProfile.profileSettings.tens.intensity}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>10%</span>
+                        <span>100%</span>
+                      </div>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Cường độ tối đa:</span>
-                      <span className="font-medium">500 µA</span>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Độ rộng xung (µs)</Label>
+                        <span className="text-sm font-medium text-red-700">
+                          {isEditing ? profile.profileSettings?.tens?.pulseWidth || 250 : mockUserProfile.profileSettings.tens.pulseWidth} µs
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.tens?.pulseWidth || 250]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              tens: { ...profile.profileSettings?.tens, pulseWidth: value }
+                            }
+                          })}
+                          max={500}
+                          min={100}
+                          step={25}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-red-200 h-2 rounded">
+                          <div 
+                            className="bg-red-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${(mockUserProfile.profileSettings.tens.pulseWidth / 500) * 100}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>100 µs</span>
+                        <span>500 µs</span>
+                      </div>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Thời gian phiên:</span>
-                      <span className="font-medium">60-90 phút</span>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Thời gian (phút)</Label>
+                        <span className="text-sm font-medium text-red-700">
+                          {isEditing ? profile.profileSettings?.tens?.duration || 25 : mockUserProfile.profileSettings.tens.duration} phút
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.tens?.duration || 25]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              tens: { ...profile.profileSettings?.tens, duration: value }
+                            }
+                          })}
+                          max={60}
+                          min={10}
+                          step={5}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-red-200 h-2 rounded">
+                          <div 
+                            className="bg-red-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${(mockUserProfile.profileSettings.tens.duration / 60) * 100}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>10 phút</span>
+                        <span>60 phút</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
+
+              {/* Microcurrent Settings */}
+              <Card className="border-green-200">
+                <CardHeader className="bg-green-50">
+                  <CardTitle className="text-green-900 text-lg">Cài đặt Microcurrent</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 pt-6">
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Tần số (Hz)</Label>
+                        <span className="text-sm font-medium text-green-700">
+                          {isEditing ? profile.profileSettings?.microcurrent?.frequency || 0.5 : mockUserProfile.profileSettings.microcurrent.frequency} Hz
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.microcurrent?.frequency || 0.5]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              microcurrent: { ...profile.profileSettings?.microcurrent, frequency: value }
+                            }
+                          })}
+                          max={100}
+                          min={0.1}
+                          step={0.1}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-green-200 h-2 rounded">
+                          <div 
+                            className="bg-green-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${(mockUserProfile.profileSettings.microcurrent.frequency / 100) * 100}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>0.1 Hz</span>
+                        <span>100 Hz</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Cường độ (µA)</Label>
+                        <span className="text-sm font-medium text-green-700">
+                          {isEditing ? profile.profileSettings?.microcurrent?.intensity || 500 : mockUserProfile.profileSettings.microcurrent.intensity} µA
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.microcurrent?.intensity || 500]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              microcurrent: { ...profile.profileSettings?.microcurrent, intensity: value }
+                            }
+                          })}
+                          max={1000}
+                          min={100}
+                          step={50}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-green-200 h-2 rounded">
+                          <div 
+                            className="bg-green-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${(mockUserProfile.profileSettings.microcurrent.intensity / 1000) * 100}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>100 µA</span>
+                        <span>1000 µA</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <Label>Thời gian (phút)</Label>
+                        <span className="text-sm font-medium text-green-700">
+                          {isEditing ? profile.profileSettings?.microcurrent?.duration || 60 : mockUserProfile.profileSettings.microcurrent.duration} phút
+                        </span>
+                      </div>
+                      {isEditing ? (
+                        <Slider
+                          value={[profile.profileSettings?.microcurrent?.duration || 60]}
+                          onValueChange={([value]) => setProfile({
+                            ...profile,
+                            profileSettings: {
+                              ...profile.profileSettings,
+                              microcurrent: { ...profile.profileSettings?.microcurrent, duration: value }
+                            }
+                          })}
+                          max={120}
+                          min={30}
+                          step={10}
+                          className="w-full"
+                        />
+                      ) : (
+                        <div className="w-full bg-green-200 h-2 rounded">
+                          <div 
+                            className="bg-green-500 h-2 rounded transition-all duration-500"
+                            style={{ width: `${(mockUserProfile.profileSettings.microcurrent.duration / 120) * 100}%` }}
+                          />
+                        </div>
+                      )}
+                      <div className="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>30 phút</span>
+                        <span>120 phút</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
               <div className="p-4 bg-blue-50 rounded-lg">
                 <h4 className="font-medium text-blue-900 mb-2">Mô tả hồ sơ liệu pháp</h4>
@@ -326,6 +560,13 @@ const Profile = () => {
                   trong các giai đoạn cấp tính, microcurrent giúp phục hồi và giảm viêm lâu dài.
                 </p>
               </div>
+
+              {isEditing && (
+                <Button onClick={handleSave} className="w-full">
+                  <Save className="h-4 w-4 mr-2" />
+                  Lưu cài đặt liệu pháp
+                </Button>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
