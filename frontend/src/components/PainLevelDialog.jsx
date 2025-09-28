@@ -28,12 +28,13 @@ const PainLevelDialog = ({ trigger, onSubmit }) => {
   const handleSubmit = async () => {
     try {
       // Save pain level to backend API
-      const response = await fetch('/api/pain-levels', {
+      const response = await fetch('/api/profile/pain-level', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          user_id: 'default-user', // TODO: Get actual user ID from context/auth
           pain_level: painLevel[0],
           timestamp: new Date().toISOString()
         })
