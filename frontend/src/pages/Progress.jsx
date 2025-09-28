@@ -258,7 +258,7 @@ const Progress = () => {
               </CardHeader>
               <CardContent>
                 <SimpleBarChart 
-                  data={mockProgressData.weeklyTrend}
+                  data={progressData.weeklyTrend}
                   dataKey="recoveryIndex"
                   color="bg-blue-500"
                   label="Điểm phục hồi"
