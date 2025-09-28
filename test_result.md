@@ -106,16 +106,19 @@ user_problem_statement: "Phát triển ứng dụng BioPatch - hệ thống giá
 
 backend:
   - task: "Gemini 2.5 Pro AI Integration"
-    implemented: false
+    implemented: true
     working: "NA"
-    file: "server.py"
+    file: "ai_service.py, server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Planning to integrate Gemini 2.5 Pro for AI recommendations with provided API key"
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented Gemini 2.5 Pro integration using emergentintegrations library with API key. Added AI recommendations endpoint POST /api/recommendations/{user_id}"
 
   - task: "Session Storage API"
     implemented: false
