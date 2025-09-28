@@ -203,7 +203,7 @@ const TherapyReport = () => {
                 <div className="text-xs text-slate-600 mt-1">Tần số trung bình</div>
               </div>
               <div className="text-center p-4 bg-orange-50 rounded-lg">
-                <div className="text-2xl font-bold text-orange-700">{mockTherapyReport.averageIntensity}</div>
+                <div className="text-2xl font-bold text-orange-700">{reportData.averageIntensity || mockTherapyReport.averageIntensity}</div>
                 <div className="text-sm text-orange-600">%</div>
                 <div className="text-xs text-slate-600 mt-1">Cường độ trung bình</div>
               </div>
