@@ -79,9 +79,26 @@ const TherapyReport = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">Báo cáo liệu pháp</h1>
-        <p className="text-slate-600">Tổng hợp thời gian và thông số trị liệu hôm nay</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Báo cáo liệu pháp</h1>
+          <p className="text-slate-600">
+            Tổng hợp thời gian và thông số trị liệu hôm nay
+            <span className="text-xs text-slate-500 ml-2">
+              Cập nhật: {lastUpdated.toLocaleTimeString('vi-VN')}
+            </span>
+          </p>
+        </div>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={fetchTherapyReport}
+          disabled={isLoading}
+          className="flex items-center space-x-2"
+        >
+          <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+          <span>Cập nhật</span>
+        </Button>
       </div>
 
       {/* Summary Cards */}
