@@ -3,10 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Progress } from '../components/ui/progress';
-import { Slider } from '../components/ui/slider';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { Heart, Activity, Thermometer, Zap, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { mockRecoveryData, mockVitalSigns, mockAlerts } from '../mock';
+import AnimatedCounter from '../components/AnimatedCounter';
+import PainLevelDialog from '../components/PainLevelDialog';
+import EnhancedAlertCard from '../components/EnhancedAlertCard';
 
 const Home = () => {
   const [painLevel, setPainLevel] = useState([5]);
