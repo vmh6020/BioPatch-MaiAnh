@@ -146,50 +146,78 @@ const TherapyReport = () => {
           <CardTitle>Dòng thời gian trị liệu hôm nay</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center space-x-4 p-3 bg-red-50 rounded-lg">
-              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+          <div 
+            className="space-y-4 max-h-96 overflow-y-auto pr-2"
+            style={{
+              scrollbarWidth: 'thin',
+              scrollbarColor: '#cbd5e1 #f1f5f9'
+            }}
+          >
+            <div className="flex items-center space-x-4 p-3 bg-red-50 rounded-lg transition-all duration-200 hover:shadow-md">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
               <div className="flex-1">
                 <div className="font-medium">08:00 - 08:20</div>
                 <div className="text-sm text-slate-600">TENS 20 phút - Cường độ 70% - Tần số 100Hz</div>
+                <div className="text-xs text-slate-500 mt-1">Hiệu quả: 85% - Giảm đau tốt</div>
               </div>
-              <Badge variant="secondary">Hoàn thành</Badge>
+              <Badge variant="secondary" className="bg-green-100 text-green-800">Hoàn thành</Badge>
             </div>
 
-            <div className="flex items-center space-x-4 p-3 bg-green-50 rounded-lg">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+            <div className="flex items-center space-x-4 p-3 bg-green-50 rounded-lg transition-all duration-200 hover:shadow-md">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
               <div className="flex-1">
                 <div className="font-medium">10:30 - 11:00</div>
                 <div className="text-sm text-slate-600">Microcurrent 30 phút - Cường độ 45% - Tần số 80Hz</div>
+                <div className="text-xs text-slate-500 mt-1">Hiệu quả: 78% - Phục hồi ổn định</div>
               </div>
-              <Badge variant="secondary">Hoàn thành</Badge>
+              <Badge variant="secondary" className="bg-green-100 text-green-800">Hoàn thành</Badge>
             </div>
 
-            <div className="flex items-center space-x-4 p-3 bg-red-50 rounded-lg">
-              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+            <div className="flex items-center space-x-4 p-3 bg-red-50 rounded-lg transition-all duration-200 hover:shadow-md">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
               <div className="flex-1">
                 <div className="font-medium">14:15 - 14:40</div>
                 <div className="text-sm text-slate-600">TENS 25 phút - Cường độ 65% - Tần số 90Hz</div>
+                <div className="text-xs text-slate-500 mt-1">Hiệu quả: 88% - Rất hiệu quả</div>
               </div>
-              <Badge variant="secondary">Hoàn thành</Badge>
+              <Badge variant="secondary" className="bg-green-100 text-green-800">Hoàn thành</Badge>
             </div>
 
-            <div className="flex items-center space-x-4 p-3 bg-green-50 rounded-lg">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+            <div className="flex items-center space-x-4 p-3 bg-green-50 rounded-lg transition-all duration-200 hover:shadow-md">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
               <div className="flex-1">
                 <div className="font-medium">16:00 - 17:15</div>
                 <div className="text-sm text-slate-600">Microcurrent 75 phút - Cường độ 50% - Tần số 75Hz</div>
+                <div className="text-xs text-slate-500 mt-1">Hiệu quả: 82% - Phục hồi tốt</div>
               </div>
-              <Badge variant="secondary">Hoàn thành</Badge>
+              <Badge variant="secondary" className="bg-green-100 text-green-800">Hoàn thành</Badge>
             </div>
 
-            <div className="flex items-center space-x-4 p-3 bg-red-50 rounded-lg">
-              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+            <div className="flex items-center space-x-4 p-3 bg-red-50 rounded-lg transition-all duration-200 hover:shadow-md">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
               <div className="flex-1">
                 <div className="font-medium">19:30 - 20:00</div>
                 <div className="text-sm text-slate-600">TENS 30 phút - Cường độ 60% - Tần số 85Hz</div>
+                <div className="text-xs text-slate-500 mt-1">Hiệu quả: 90% - Xuất sắc</div>
               </div>
-              <Badge variant="secondary">Hoàn thành</Badge>
+              <Badge variant="secondary" className="bg-green-100 text-green-800">Hoàn thành</Badge>
+            </div>
+
+            <div className="flex items-center space-x-4 p-3 bg-blue-50 rounded-lg transition-all duration-200 hover:shadow-md border-2 border-blue-200 border-dashed">
+              <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
+              <div className="flex-1">
+                <div className="font-medium text-blue-700">21:00 - Dự kiến</div>
+                <div className="text-sm text-blue-600">Microcurrent 45 phút - Phiên phục hồi tối</div>
+                <div className="text-xs text-blue-500 mt-1">Được khuyến nghị bởi AI</div>
+              </div>
+              <Badge variant="outline" className="border-blue-300 text-blue-700">Đang chờ</Badge>
+            </div>
+          </div>
+          
+          {/* Scroll indicator */}
+          <div className="flex justify-center mt-4">
+            <div className="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+              Cuộn để xem thêm ↕
             </div>
           </div>
         </CardContent>
