@@ -36,6 +36,40 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class UserVitalSigns(BaseModel):
+    user_id: str
+    emg_rms: float
+    heart_rate: int
+    hrv: float
+    eda_peaks: int
+    temperature: float
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+class TherapySession(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    session_type: str  # "TENS" | "Microcurrent"
+    start_time: datetime
+    end_time: Optional[datetime] = None
+    duration: Optional[int] = None  # minutes
+    settings: Dict
+    effectiveness: Optional[int] = None  # 0-100
+    completed: bool = False
+
+class AIRecommendationRequest(BaseModel):
+    user_id: str
+    age: Optional[int] = 35
+    gender: Optional[str] = "Nam"
+    pain_location: Optional[str] = "Cổ và vai"
+    pain_level: Optional[int] = 6
+    emg_rms: Optional[float] = 45.6
+    heart_rate: Optional[int] = 72
+    hrv: Optional[float] = 28.5
+    eda_peaks: Optional[int] = 12
+    temperature: Optional[float] = 37.2
+    inflammation: Optional[str] = "Nhẹ"
+    recovery_score: Optional[int] = 78
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
