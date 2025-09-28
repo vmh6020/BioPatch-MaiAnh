@@ -15,17 +15,22 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/insights" element={<Insights />} />
-            <Route path="/therapy" element={<TherapyReport />} />
-            <Route path="/recommendations" element={<Recommendations />} />
-            <Route path="/progress" element={<Progress />} />
-            <Route path="/alerts" element={<Alerts />} />
-            <Route path="/profile" element={<Profile />} />
-          </Routes>
-        </Layout>
+        <Routes>
+          <Route path="/therapy-session/:sessionType" element={<TherapySession />} />
+          <Route path="/*" element={
+            <Layout>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/insights" element={<Insights />} />
+                <Route path="/therapy" element={<TherapyReport />} />
+                <Route path="/recommendations" element={<Recommendations />} />
+                <Route path="/progress" element={<Progress />} />
+                <Route path="/alerts" element={<Alerts />} />
+                <Route path="/profile" element={<Profile />} />
+              </Routes>
+            </Layout>
+          } />
+        </Routes>
       </BrowserRouter>
     </div>
   );
