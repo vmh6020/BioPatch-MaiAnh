@@ -29,10 +29,15 @@ const Home = () => {
     }
   };
 
-  const handlePainSubmit = () => {
-    console.log('Pain level submitted:', painLevel[0]);
-    setIsDialogOpen(false);
+  const handlePainSubmit = (level) => {
+    console.log('Pain level submitted:', level);
     // In real app, this would send data to backend
+  };
+
+  const handleResolveAlert = (alertId) => {
+    setAlerts(alerts.map(alert => 
+      alert.id === alertId ? { ...alert, resolved: true } : alert
+    ));
   };
 
   const unreadAlerts = mockAlerts.filter(alert => !alert.resolved);
