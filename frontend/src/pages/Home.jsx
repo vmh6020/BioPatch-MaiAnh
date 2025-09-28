@@ -14,6 +14,8 @@ import BLESimulation from '../components/BLESimulation';
 const Home = () => {
   const navigate = useNavigate();
   const [alerts, setAlerts] = useState(mockAlerts);
+  const [realTimeData, setRealTimeData] = useState(mockVitalSigns);
+  const [isTherapyActive, setIsTherapyActive] = useState(false);
 
   const getScoreColor = (score) => {
     if (score >= 80) return 'text-green-600';
