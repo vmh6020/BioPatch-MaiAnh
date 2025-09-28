@@ -106,53 +106,56 @@ const Home = () => {
 
       {/* Vital Signs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
+        <Card className="hover:shadow-lg transition-smooth animate-slide-up" style={{animationDelay: '0.1s'}}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">EMG (RMS)</CardTitle>
-            <Activity className="h-4 w-4 text-blue-600" />
+            <Activity className="h-4 w-4 text-blue-600 animate-pulse-slow" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {mockVitalSigns.emg.rms} <span className="text-sm font-normal text-slate-500">{mockVitalSigns.emg.unit}</span>
+              <AnimatedCounter target={mockVitalSigns.emg.rms} duration={1800} /> 
+              <span className="text-sm font-normal text-slate-500"> {mockVitalSigns.emg.unit}</span>
             </div>
             <p className="text-xs text-slate-600">Mức độ co cơ</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="hover:shadow-lg transition-smooth animate-slide-up" style={{animationDelay: '0.2s'}}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Nhịp tim</CardTitle>
-            <Heart className="h-4 w-4 text-red-600" />
+            <Heart className="h-4 w-4 text-red-600 animate-pulse" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {mockVitalSigns.ppg.heartRate} <span className="text-sm font-normal text-slate-500">{mockVitalSigns.ppg.unit}</span>
+              <AnimatedCounter target={mockVitalSigns.ppg.heartRate} duration={2000} />
+              <span className="text-sm font-normal text-slate-500"> {mockVitalSigns.ppg.unit}</span>
             </div>
             <p className="text-xs text-slate-600">HRV: {mockVitalSigns.ppg.hrv}ms</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="hover:shadow-lg transition-smooth animate-slide-up" style={{animationDelay: '0.3s'}}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Phản ứng da (EDA)</CardTitle>
-            <Zap className="h-4 w-4 text-yellow-600" />
+            <Zap className="h-4 w-4 text-yellow-600 animate-bounce-soft" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {mockVitalSigns.eda.amplitude} <span className="text-sm font-normal text-slate-500">{mockVitalSigns.eda.unit}</span>
+              <AnimatedCounter target={mockVitalSigns.eda.amplitude} duration={1600} />
+              <span className="text-sm font-normal text-slate-500"> {mockVitalSigns.eda.unit}</span>
             </div>
             <p className="text-xs text-slate-600">Peak: {mockVitalSigns.eda.peakCount}</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="hover:shadow-lg transition-smooth animate-slide-up" style={{animationDelay: '0.4s'}}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Nhiệt độ vùng đau</CardTitle>
-            <Thermometer className="h-4 w-4 text-orange-600" />
+            <Thermometer className="h-4 w-4 text-orange-600 animate-float" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">37.2°C</div>
-            <Badge variant="secondary" className="text-xs">
+            <Badge variant="secondary" className="text-xs animate-pulse-slow">
               Viêm nhẹ
             </Badge>
           </CardContent>
