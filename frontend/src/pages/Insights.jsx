@@ -9,6 +9,49 @@ import InteractiveChart from '../components/InteractiveChart';
 
 const Insights = () => {
   const [selectedTimeRange, setSelectedTimeRange] = useState('24h');
+  const [emgData, setEmgData] = useState(mockEMGData);
+  const [temperatureData, setTemperatureData] = useState(mockTemperatureData);
+  const [activityData, setActivityData] = useState(mockActivityData);
+  const [lastUpdated, setLastUpdated] = useState(new Date());
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchInsightsData = async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetch(`/api/insights/default-user`);
+      if (response.ok) {
+        const data = await response.json();
+        
+        // Update data if available from API, otherwise use mock data
+        if (data.emg_data && data.emg_data.length > 0) {
+          setEmgData(data.emg_data);
+        }
+        if (data.temperature_data && data.temperature_data.length > 0) {
+          setTemperatureData(data.temperature_data);
+        }
+        if (data.activity_data && data.activity_data.length > 0) {
+          setActivityData(data.activity_data);
+        }
+        
+        setLastUpdated(new Date(data.last_updated));
+      }
+    } catch (error) {
+      console.error('Error fetching insights data:', error);
+      // Keep using mock data if API fails
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    // Fetch data on component mount
+    fetchInsightsData();
+
+    // Set up polling for real-time updates every 30 seconds
+    const interval = setInterval(fetchInsightsData, 30000);
+    
+    return () => clearInterval(interval);
+  }, []);
 
   const SimpleLineChart = ({ data, dataKey, color, peaks = false }) => {
     const maxValue = Math.max(...data.map(item => item[dataKey]));
