@@ -32,18 +32,18 @@ export const mockTemperatureData = [
 ];
 
 export const mockActivityData = [
-  { time: "00:00", motionLevel: 15, tensActive: false, microcurrentActive: true },
-  { time: "02:00", motionLevel: 8, tensActive: false, microcurrentActive: false },
-  { time: "04:00", motionLevel: 25, tensActive: true, microcurrentActive: false },
-  { time: "06:00", motionLevel: 45, tensActive: false, microcurrentActive: true },
-  { time: "08:00", motionLevel: 78, tensActive: true, microcurrentActive: false },
-  { time: "10:00", motionLevel: 65, tensActive: false, microcurrentActive: true },
-  { time: "12:00", motionLevel: 82, tensActive: true, microcurrentActive: false },
-  { time: "14:00", motionLevel: 71, tensActive: false, microcurrentActive: true },
-  { time: "16:00", motionLevel: 58, tensActive: false, microcurrentActive: false },
-  { time: "18:00", motionLevel: 43, tensActive: false, microcurrentActive: true },
-  { time: "20:00", motionLevel: 32, tensActive: false, microcurrentActive: false },
-  { time: "22:00", motionLevel: 18, tensActive: false, microcurrentActive: true }
+  { time: "00:00", activity: 15, motionLevel: 15, tensActive: false, microcurrentActive: true },
+  { time: "02:00", activity: 8, motionLevel: 8, tensActive: false, microcurrentActive: false },
+  { time: "04:00", activity: 25, motionLevel: 25, tensActive: true, microcurrentActive: false },
+  { time: "06:00", activity: 45, motionLevel: 45, tensActive: false, microcurrentActive: true },
+  { time: "08:00", activity: 78, motionLevel: 78, tensActive: true, microcurrentActive: false },
+  { time: "10:00", activity: 65, motionLevel: 65, tensActive: false, microcurrentActive: true },
+  { time: "12:00", activity: 82, motionLevel: 82, tensActive: true, microcurrentActive: false },
+  { time: "14:00", activity: 71, motionLevel: 71, tensActive: false, microcurrentActive: true },
+  { time: "16:00", activity: 58, motionLevel: 58, tensActive: false, microcurrentActive: false },
+  { time: "18:00", activity: 43, motionLevel: 43, tensActive: false, microcurrentActive: true },
+  { time: "20:00", activity: 32, motionLevel: 32, tensActive: false, microcurrentActive: false },
+  { time: "22:00", activity: 18, motionLevel: 18, tensActive: false, microcurrentActive: true }
 ];
 
 export const mockTherapyReport = {
