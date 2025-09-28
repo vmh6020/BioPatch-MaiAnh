@@ -218,6 +218,94 @@ async def get_user_analytics(user_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to get analytics: {str(e)}")
 
+# User Profile endpoints
+@api_router.get("/profile/{user_id}")
+async def get_user_profile(user_id: str):
+    """Get user profile"""
+    try:
+        profile = await db.user_profiles.find_one({"user_id": user_id})
+        if not profile:
+            # Return default profile if not found
+            default_profile = {
+                "user_id": user_id,
+                "full_name": "Người dùng BioPatch",
+                "age": 35,
+                "gender": "Nam",
+                "height": 170,
+                "weight": 70,
+                "conditions": ["Đau cổ mãn tính"],
+                "pain_location": "Cổ và vai",
+                "pain_level": 5,
+                "therapy_profile": "Đau cổ do stress",
+                "profile_settings": {
+                    "tens": {
+                        "frequency": 85,
+                        "intensity": 65,
+                        "pulse_width": 250,
+                        "duration": 25
+                    },
+                    "microcurrent": {
+                        "frequency": 0.5,
+                        "intensity": 500,
+                        "duration": 60
+                    }
+                },
+                "last_updated": datetime.utcnow().isoformat()
+            }
+            return default_profile
+        
+        profile["_id"] = str(profile["_id"])
+        return profile
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get profile: {str(e)}")
+
+@api_router.post("/profile")
+async def create_or_update_profile(profile: UserProfile):
+    """Create or update user profile"""
+    try:
+        profile_dict = profile.dict()
+        result = await db.user_profiles.update_one(
+            {"user_id": profile.user_id},
+            {"$set": profile_dict},
+            upsert=True
+        )
+        return {"message": "Profile updated successfully", "modified_count": result.modified_count}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to update profile: {str(e)}")
+
+@api_router.post("/profile/pain-level")
+async def update_pain_level(request: UpdatePainLevelRequest):
+    """Update user pain level"""
+    try:
+        # Update profile pain level
+        profile_result = await db.user_profiles.update_one(
+            {"user_id": request.user_id},
+            {
+                "$set": {
+                    "pain_level": request.pain_level,
+                    "last_updated": request.timestamp
+                }
+            },
+            upsert=True
+        )
+        
+        # Also record as pain history
+        pain_record = {
+            "user_id": request.user_id,
+            "pain_level": request.pain_level,
+            "timestamp": request.timestamp,
+            "type": "manual_input"
+        }
+        await db.pain_history.insert_one(pain_record)
+        
+        return {
+            "message": "Pain level updated successfully",
+            "pain_level": request.pain_level,
+            "timestamp": request.timestamp.isoformat()
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to update pain level: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
