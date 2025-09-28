@@ -113,28 +113,32 @@ const Insights = () => {
         </TabsList>
 
         <TabsContent value="emg" className="space-y-4">
-          <InteractiveChart
-            data={mockEMGData}
-            dataKey="value"
-            color="bg-blue-500"
-            peaks={true}
-            title="Biểu đồ EMG - Điện cơ đồ"
-            icon={Activity}
-            unit=" µV"
-            analysis="Phát hiện 3 đỉnh căng cơ trong ngày, tập trung vào các khung giờ 04:00, 08:00 và 12:00. Mức EMG ổn định ở các thời điểm còn lại."
-          />
+          <div className="grid grid-cols-1 gap-6">
+            <InteractiveChart
+              data={mockEMGData}
+              dataKey="value"
+              color="bg-blue-500"
+              peaks={true}
+              title="Biểu đồ EMG - Điện cơ đồ"
+              icon={Activity}
+              unit=" µV"
+              analysis="Phát hiện 3 đỉnh căng cơ trong ngày, tập trung vào các khung giờ 04:00, 08:00 và 12:00. Mức EMG ổn định ở các thời điểm còn lại."
+            />
+          </div>
         </TabsContent>
 
         <TabsContent value="temperature" className="space-y-4">
-          <InteractiveChart
-            data={mockTemperatureData}
-            dataKey="temperature"
-            color="bg-orange-500"
-            title="Nhiệt độ vùng đau"
-            icon={Thermometer}
-            unit="°C"
-            analysis="Nhiệt độ đạt đỉnh vào 08:00 (37.6°C) cho thấy viêm cao. Xu hướng giảm dần về cuối ngày là dấu hiệu tích cực."
-          />
+          <div className="grid grid-cols-1 gap-6">
+            <InteractiveChart
+              data={mockTemperatureData}
+              dataKey="temperature"
+              color="bg-orange-500"
+              peaks={true}
+              title="Nhiệt độ vùng đau"
+              icon={Thermometer}
+              unit="°C"
+              analysis="Nhiệt độ đạt đỉnh vào 08:00 (37.6°C) cho thấy viêm cao. Xu hướng giảm dần về cuối ngày là dấu hiệu tích cực."
+            />
           
           <Card className="animate-slide-up">
             <CardHeader>
