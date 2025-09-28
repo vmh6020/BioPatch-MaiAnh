@@ -109,7 +109,7 @@ const TherapyReport = () => {
             <Clock className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockTherapyReport.totalTherapyMinutes} phút</div>
+            <div className="text-2xl font-bold">{reportData.totalTherapyMinutes} phút</div>
             <p className="text-xs text-slate-600">Trong ngày hôm nay</p>
           </CardContent>
         </Card>
