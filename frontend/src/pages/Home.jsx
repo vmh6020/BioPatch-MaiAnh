@@ -45,6 +45,10 @@ const Home = () => {
     ));
   };
 
+  const handleBLEDataUpdate = (newData) => {
+    setRealTimeData(newData);
+  };
+
   const unreadAlerts = alerts.filter(alert => !alert.resolved);
 
   return (
