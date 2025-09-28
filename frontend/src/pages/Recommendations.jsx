@@ -7,6 +7,87 @@ import { mockRecommendations } from '../mock';
 import ExerciseModal from '../components/ExerciseModal';
 
 const Recommendations = () => {
+  const [selectedExercise, setSelectedExercise] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [completedRecommendations, setCompletedRecommendations] = useState([]);
+
+  // Enhanced mock recommendations with interactive content
+  const enhancedRecommendations = [
+    {
+      id: 1,
+      type: "therapy",
+      title: "Tăng liệu pháp microcurrent",
+      description: "Tăng thời gian microcurrent thêm 5 phút vào buổi sáng để cải thiện khả năng phục hồi",
+      priority: "high",
+      actionType: "therapy_setting",
+      actionText: "Cập nhật cài đặt"
+    },
+    {
+      id: 2,
+      type: "lifestyle",
+      title: "Giãn cơ nhẹ buổi sáng",
+      description: "Thực hiện bài tập giãn cơ cổ và vai trong 10 phút mỗi sáng",
+      priority: "medium",
+      actionType: "article",
+      actionText: "Xem hướng dẫn",
+      content: {
+        title: "5 bài tập giãn cơ cổ vai hiệu quả",
+        description: "Hướng dẫn chi tiết các bài tập giãn cơ giúp giảm căng thẳng và cải thiện độ linh hoạt",
+        tips: [
+          "Thực hiện vào buổi sáng sau khi thức dậy",
+          "Mỗi động tác giữ 15-30 giây",
+          "Thở đều và thư giãn trong lúc tập",
+          "Không thực hiện khi cảm thấy đau"
+        ]
+      }
+    },
+    {
+      id: 3,
+      type: "exercise",
+      title: "Bài tập vật lý trị liệu cổ vai",
+      description: "Thực hiện 3 bài tập cải thiện độ linh hoạt cổ vai",
+      priority: "medium",
+      actionType: "exercise",
+      actionText: "Xem video hướng dẫn",
+      videoUrl: "#",
+      exercise: {
+        title: "Bài tập giãn cơ cổ vai cơ bản",
+        duration: "10-15 phút",
+        target: "Giảm đau cổ vai, tăng độ linh hoạt",
+        difficulty: "Dễ",
+        description: "Bộ bài tập đơn giản giúp giảm căng thẳng cơ cổ và vai, phù hợp thực hiện hàng ngày.",
+        steps: [
+          "Ngồi thẳng lưng, vai thư giãn tự nhiên",
+          "Từ từ nghiêng đầu về phía bên phải, giữ 15 giây",
+          "Quay lại vị trí ban đầu, sau đó nghiêng về bên trái",
+          "Xoay cổ nhẹ nhàng theo chiều kim đồng hồ 5 vòng",
+          "Xoay cổ ngược chiều kim đồng hồ 5 vòng",
+          "Nâng vai lên và hạ xuống 10 lần",
+          "Xoay vai về phía trước và sau 5 lần mỗi hướng"
+        ]
+      }
+    },
+    {
+      id: 4,
+      type: "lifestyle",
+      title: "Cải thiện tư thế ngồi làm việc",
+      description: "Điều chỉnh môi trường làm việc để giảm căng thẳng cổ vai",
+      priority: "medium",
+      actionType: "guide",
+      actionText: "Đọc hướng dẫn",
+      content: {
+        title: "Thiết lập không gian làm việc ergonomic",
+        description: "Hướng dẫn cách bố trí bàn làm việc để giảm thiểu đau nhức cổ vai",
+        tips: [
+          "Màn hình máy tính ngang tầm mắt",
+          "Lưng tựa vào ghế, vai thẳng",
+          "Cánh tay tạo góc 90 độ khi đánh máy",
+          "Nghỉ giải lao 5 phút mỗi giờ"
+        ]
+      }
+    }
+  ];
+
   const getPriorityColor = (priority) => {
     switch (priority) {
       case 'high':
