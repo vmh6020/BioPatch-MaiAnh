@@ -164,7 +164,7 @@ const TherapyReport = () => {
                   <Activity className="h-4 w-4 text-red-600 mr-2" />
                   TENS (Giảm đau)
                 </span>
-                <span className="text-sm text-slate-600">{mockTherapyReport.tensMinutes} phút</span>
+                <span className="text-sm text-slate-600">{reportData.tensMinutes} phút</span>
               </div>
               <Progress value={tensPercentage} className="h-3" />
             </div>
