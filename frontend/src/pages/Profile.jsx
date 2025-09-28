@@ -232,11 +232,22 @@ const Profile = () => {
                     ) : (
                       <div className="w-full bg-slate-200 h-3 rounded">
                         <div 
-                          className="bg-red-500 h-3 rounded"
+                          className="bg-red-500 h-3 rounded transition-all duration-300"
                           style={{ width: `${(profile.painLevel / 10) * 100}%` }}
                         />
                       </div>
                     )}
+                    
+                    {/* Progress bar that shows current slider value when editing */}
+                    {isEditing && (
+                      <div className="w-full bg-slate-200 h-3 rounded mt-2">
+                        <div 
+                          className="bg-red-500 h-3 rounded transition-all duration-300"
+                          style={{ width: `${(painLevel[0] / 10) * 100}%` }}
+                        />
+                      </div>
+                    )}
+                    
                     <div className="flex justify-between text-xs text-slate-500 mt-2">
                       <span>Không đau</span>
                       <span>Đau không chịu được</span>
