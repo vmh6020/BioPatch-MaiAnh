@@ -273,7 +273,7 @@ const Recommendations = () => {
                           Hoàn thành
                         </Button>
                       )}
-                    </Button>
+                    </div>
                   </div>
                 </div>
               </div>
