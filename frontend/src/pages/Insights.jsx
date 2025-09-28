@@ -126,57 +126,53 @@ const Insights = () => {
         </TabsContent>
 
         <TabsContent value="temperature" className="space-y-4">
-          <Card>
+          <InteractiveChart
+            data={mockTemperatureData}
+            dataKey="temperature"
+            color="bg-orange-500"
+            title="Nhiệt độ vùng đau"
+            icon={Thermometer}
+            unit="°C"
+            analysis="Nhiệt độ đạt đỉnh vào 08:00 (37.6°C) cho thấy viêm cao. Xu hướng giảm dần về cuối ngày là dấu hiệu tích cực."
+          />
+          
+          <Card className="animate-slide-up">
             <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Thermometer className="h-5 w-5 text-orange-600" />
-                <span>Nhiệt độ vùng đau</span>
-              </CardTitle>
+              <CardTitle>Mức độ viêm theo thời gian</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <SimpleLineChart 
-                  data={mockTemperatureData} 
-                  dataKey="temperature" 
-                  color="bg-orange-500"
-                />
-                <div className="space-y-2">
-                  <h4 className="font-medium">Mức độ viêm theo thời gian</h4>
-                  <div className="flex space-x-1">
-                    {mockTemperatureData.map((item, index) => {
-                      const colorMap = {
-                        low: 'bg-green-200',
-                        medium: 'bg-yellow-200', 
-                        high: 'bg-red-200'
-                      };
-                      return (
-                        <div key={index} className="flex-1 text-center">
-                          <div className={`h-8 ${colorMap[item.inflammation]} rounded mb-1`}></div>
-                          <div className="text-xs">{item.time}</div>
+                <div className="flex space-x-1">
+                  {mockTemperatureData.map((item, index) => {
+                    const colorMap = {
+                      low: 'bg-green-200 hover:bg-green-300',
+                      medium: 'bg-yellow-200 hover:bg-yellow-300', 
+                      high: 'bg-red-200 hover:bg-red-300'
+                    };
+                    return (
+                      <div key={index} className="flex-1 text-center group cursor-pointer">
+                        <div className={`h-8 ${colorMap[item.inflammation]} rounded mb-1 transition-all duration-300 transform group-hover:scale-105`}></div>
+                        <div className="text-xs group-hover:font-medium transition-all">{item.time}</div>
+                        <div className="text-xs text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {item.temperature}°C
                         </div>
-                      );
-                    })}
-                  </div>
-                  <div className="flex justify-center space-x-4 text-xs">
-                    <div className="flex items-center space-x-1">
-                      <div className="w-3 h-3 bg-green-200 rounded"></div>
-                      <span>Viêm nhẹ</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <div className="w-3 h-3 bg-yellow-200 rounded"></div>
-                      <span>Viêm trung bình</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <div className="w-3 h-3 bg-red-200 rounded"></div>
-                      <span>Viêm cao</span>
-                    </div>
-                  </div>
+                      </div>
+                    );
+                  })}
                 </div>
-                <div className="bg-orange-50 p-3 rounded-lg">
-                  <p className="text-sm text-orange-800">
-                    <strong>Phân tích:</strong> Nhiệt độ đạt đỉnh vào 08:00 (37.6°C) cho thấy viêm cao. 
-                    Xu hướng giảm dần về cuối ngày là dấu hiệu tích cực.
-                  </p>
+                <div className="flex justify-center space-x-6 text-xs">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-4 h-4 bg-green-200 rounded shadow-sm"></div>
+                    <span>Viêm nhẹ</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-4 h-4 bg-yellow-200 rounded shadow-sm"></div>
+                    <span>Viêm trung bình</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-4 h-4 bg-red-200 rounded shadow-sm"></div>
+                    <span>Viêm cao</span>
+                  </div>
                 </div>
               </div>
             </CardContent>
