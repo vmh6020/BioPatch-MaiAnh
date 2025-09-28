@@ -255,7 +255,7 @@ const Insights = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ActivityChart data={mockActivityData} />
+              <ActivityChart data={activityData} />
               <div className="bg-purple-50 p-3 rounded-lg mt-4">
                 <p className="text-sm text-purple-800">
                   <strong>Phân tích:</strong> AI tự động kích hoạt liệu pháp dựa trên mức độ hoạt động. 
