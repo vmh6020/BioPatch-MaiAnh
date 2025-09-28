@@ -136,8 +136,9 @@ const Recommendations = () => {
         break;
       case 'article':
       case 'guide':
-        // Open content modal or navigate to detailed page
-        alert(`Đang mở: ${recommendation.content.title}`);
+        // Open content modal in page-in-page style
+        setGuideContent(recommendation.content);
+        setIsGuideModalOpen(true);
         break;
       case 'therapy_setting':
         // Navigate to therapy settings in Profile page
