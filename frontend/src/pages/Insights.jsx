@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
-import { Activity, Thermometer, Zap, AlertCircle, RefreshCw } from 'lucide-react';
+import { Activity, Thermometer, Zap, AlertCircle, RefreshCw, Search, ZoomIn } from 'lucide-react';
 import { mockEMGData, mockTemperatureData, mockActivityData } from '../mock';
 import InteractiveChart from '../components/InteractiveChart';
 
