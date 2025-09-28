@@ -169,15 +169,23 @@ const Home = () => {
             <CardTitle>Thao tác nhanh</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Button variant="outline" className="w-full justify-start">
+            <Button 
+              variant="outline" 
+              className="w-full justify-start hover:bg-red-50 hover:border-red-300 transition-colors"
+              onClick={() => navigate('/therapy-session/tens')}
+            >
               <Activity className="mr-2 h-4 w-4" />
               Bắt đầu phiên TENS
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+            <Button 
+              variant="outline" 
+              className="w-full justify-start hover:bg-green-50 hover:border-green-300 transition-colors"
+              onClick={() => navigate('/therapy-session/microcurrent')}
+            >
               <Zap className="mr-2 h-4 w-4" />
               Kích hoạt Microcurrent
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+            <Button variant="outline" className="w-full justify-start hover:bg-blue-50 hover:border-blue-300 transition-colors">
               <Heart className="mr-2 h-4 w-4" />
               Kiểm tra tín hiệu
             </Button>
