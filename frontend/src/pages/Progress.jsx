@@ -205,7 +205,7 @@ const Progress = () => {
             <Calendar className="h-4 w-4 text-red-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{latestWeek.painLevel}/10</div>
+            <div className="text-2xl font-bold">{currentPainLevel}/10</div>
             <div className="flex items-center space-x-1 text-xs">
               {painTrend > 0 ? (
                 <TrendingDown className="h-3 w-3 text-green-500" />
