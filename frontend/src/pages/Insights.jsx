@@ -235,39 +235,79 @@ const Insights = () => {
   };
 
   const ActivityChart = ({ data }) => {
+    const maxActivity = Math.max(...data.map(d => d.activity));
+    const avgActivity = data.reduce((sum, d) => sum + d.activity, 0) / data.length;
+    const peaks = data.filter(d => d.activity > avgActivity * 1.5);
+
     return (
-      <div className="space-y-4">
-        <div>
-          <div className="w-full h-48 flex items-end space-x-1">
-            {data.map((item, index) => (
-              <div key={index} className="flex-1 flex flex-col items-center">
-                <div 
-                  className="w-full bg-purple-400 rounded-t"
-                  style={{ height: `${(item.activity / 100) * 180}px` }}
-                ></div>
-                <div className="text-xs text-slate-500 mt-1 rotate-45">
-                  {item.time}
-                </div>
-              </div>
-            ))}
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+          <h3 className="text-lg font-semibold">Hoạt động & Dòng điện trị liệu</h3>
+          <div className="flex items-center space-x-2">
+            <Badge variant="secondary" className="bg-purple-100 text-purple-700">
+              <AlertCircle className="h-3 w-3 mr-1" />
+              Highlight Peaks
+            </Badge>
           </div>
         </div>
-        <div className="space-y-4">
-          <div>
-            <h4 className="text-sm font-medium text-slate-700 mb-2">Lịch sử liệu pháp</h4>
-            <div className="flex space-x-1 h-8">
-              {data.map((item, index) => (
-                <div key={index} className="flex-1 flex flex-col">
-                  <div className={`h-3 ${item.tensActive ? 'bg-red-400' : 'bg-gray-200'} rounded-t`}></div>
-                  <div className={`h-3 ${item.microcurrentActive ? 'bg-green-400' : 'bg-gray-200'} rounded-b`}></div>
-                  <div className="text-xs text-slate-500 text-center mt-1">
+
+        {/* Activity Bar Chart with varying heights */}
+        <div className="w-full h-48 bg-slate-50 rounded-lg p-4">
+          <div className="flex items-end justify-between h-full space-x-1">
+            {data.map((item, index) => {
+              const height = (item.activity / maxActivity) * 100;
+              const isPeak = item.activity > avgActivity * 1.5;
+              const isSpike = item.activity > avgActivity * 1.8; // Red warning threshold
+              
+              return (
+                <div key={index} className="flex-1 flex flex-col items-center relative">
+                  <div className="relative">
+                    {isPeak && (
+                      <div className="absolute -top-8 left-1/2 transform -translate-x-1/2">
+                        <div className={`h-4 w-4 rounded-full flex items-center justify-center ${
+                          isSpike ? 'bg-red-500 text-white animate-pulse' : 'bg-orange-400 text-white'
+                        }`}>
+                          <AlertCircle className="h-3 w-3" />
+                        </div>
+                      </div>
+                    )}
+                    <div 
+                      className={`w-full rounded-t transition-all duration-300 ${
+                        isSpike ? 'bg-red-500 shadow-lg animate-pulse' : 
+                        isPeak ? 'bg-orange-400 shadow-md' : 'bg-purple-300'
+                      }`}
+                      style={{ height: `${Math.max(height, 5)}%` }}
+                    ></div>
+                  </div>
+                  <div className="text-xs text-slate-500 mt-1 transform -rotate-45 origin-left">
                     {item.time}
                   </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
-          <div className="flex space-x-4 text-xs">
+        </div>
+
+        {/* Therapy History Timeline */}
+        <div className="space-y-4">
+          <h4 className="text-sm font-medium text-slate-700">Lịch sử liệu pháp</h4>
+          <div className="flex justify-between items-center h-12 bg-white rounded-lg border p-2">
+            {data.map((item, index) => (
+              <div key={index} className="flex-1 flex flex-col items-center">
+                <div className="w-full h-3 flex">
+                  <div 
+                    className={`h-full flex-1 ${item.tensActive ? 'bg-red-400' : 'bg-gray-200'} rounded-l`}
+                  ></div>
+                  <div 
+                    className={`h-full flex-1 ${item.microcurrentActive ? 'bg-green-400' : 'bg-gray-200'} rounded-r`}
+                  ></div>
+                </div>
+                <div className="text-xs text-slate-500 mt-1">{item.time}</div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="flex justify-center space-x-6 text-xs text-slate-600">
             <div className="flex items-center space-x-2">
               <div className="w-4 h-4 bg-red-400 rounded"></div>
               <span>TENS Active</span>
@@ -277,6 +317,17 @@ const Insights = () => {
               <span>Microcurrent Active</span>
             </div>
           </div>
+        </div>
+
+        {/* Analysis */}
+        <div className="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-400">
+          <p className="text-sm text-purple-800">
+            <strong>Phân tích:</strong> AI tự động kích hoạt liệu pháp dựa trên mức độ hoạt động. 
+            TENS được sử dụng khi hoạt động cao (giảm đau), Microcurrent khi nghỉ ngơi (phục hồi). 
+            {peaks.length > 0 && (
+              <span className="text-red-700 font-medium"> Phát hiện {peaks.length} đỉnh hoạt động cao cần theo dõi.</span>
+            )}
+          </p>
         </div>
       </div>
     );
