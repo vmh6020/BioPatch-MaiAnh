@@ -70,6 +70,25 @@ class AIRecommendationRequest(BaseModel):
     inflammation: Optional[str] = "Nhẹ"
     recovery_score: Optional[int] = 78
 
+class UserProfile(BaseModel):
+    user_id: str
+    full_name: str
+    age: int
+    gender: str
+    height: int
+    weight: int
+    conditions: List[str]
+    pain_location: str
+    pain_level: int
+    therapy_profile: str
+    profile_settings: Dict
+    last_updated: datetime = Field(default_factory=datetime.utcnow)
+
+class UpdatePainLevelRequest(BaseModel):
+    user_id: str
+    pain_level: int
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
