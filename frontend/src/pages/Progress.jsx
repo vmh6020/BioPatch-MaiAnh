@@ -135,8 +135,8 @@ const Progress = () => {
     );
   };
 
-  const latestWeek = mockProgressData.weeklyTrend[mockProgressData.weeklyTrend.length - 1];
-  const previousWeek = mockProgressData.weeklyTrend[mockProgressData.weeklyTrend.length - 2];
+  const latestWeek = progressData.weeklyTrend[progressData.weeklyTrend.length - 1];
+  const previousWeek = progressData.weeklyTrend[progressData.weeklyTrend.length - 2];
   
   const recoveryTrend = latestWeek.recoveryIndex - previousWeek.recoveryIndex;
   const painTrend = previousWeek.painLevel - latestWeek.painLevel; // Inverted because lower pain is better
