@@ -393,6 +393,103 @@ const Recommendations = () => {
         onClose={() => setIsModalOpen(false)}
         exercise={selectedExercise}
       />
+
+      {/* Guide Content Modal - Page in Page Style */}
+      <Dialog open={isGuideModalOpen} onOpenChange={setIsGuideModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+          <DialogHeader>
+            <div className="flex items-center justify-between">
+              <DialogTitle className="text-xl font-bold text-slate-900">
+                {guideContent?.title}
+              </DialogTitle>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsGuideModalOpen(false)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          </DialogHeader>
+          
+          <div className="overflow-y-auto max-h-[70vh] pr-4">
+            {guideContent && (
+              <div className="space-y-6">
+                {/* Description */}
+                <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                  <p className="text-blue-800">{guideContent.description}</p>
+                </div>
+
+                {/* Tips Section */}
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-4">
+                    Hướng dẫn chi tiết
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {guideContent.tips?.map((tip, index) => (
+                      <div 
+                        key={index}
+                        className="flex items-start space-x-3 p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors"
+                      >
+                        <div className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-medium">
+                          {index + 1}
+                        </div>
+                        <p className="text-slate-700 text-sm leading-relaxed">{tip}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Visual Guide Placeholder */}
+                <div className="p-6 bg-gradient-to-r from-slate-50 to-blue-50 rounded-lg border-2 border-dashed border-slate-300">
+                  <div className="text-center">
+                    <BookOpen className="h-16 w-16 text-slate-400 mx-auto mb-4" />
+                    <h4 className="text-lg font-medium text-slate-700 mb-2">
+                      Hình ảnh minh họa
+                    </h4>
+                    <p className="text-slate-600 text-sm">
+                      Các hình ảnh và video hướng dẫn sẽ được hiển thị tại đây
+                    </p>
+                  </div>
+                </div>
+
+                {/* Additional Resources */}
+                <div className="p-4 bg-green-50 rounded-lg">
+                  <h4 className="font-medium text-green-900 mb-3">Tài liệu tham khảo</h4>
+                  <div className="space-y-2">
+                    <Button variant="outline" size="sm" className="w-full justify-start">
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Video hướng dẫn chi tiết
+                    </Button>
+                    <Button variant="outline" size="sm" className="w-full justify-start">
+                      <BookOpen className="h-4 w-4 mr-2" />
+                      Tài liệu PDF
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex space-x-3 pt-4 border-t">
+                  <Button 
+                    className="flex-1"
+                    onClick={() => {
+                      setIsGuideModalOpen(false);
+                      // Mark as completed if needed
+                    }}
+                  >
+                    <CheckCircle2 className="h-4 w-4 mr-2" />
+                    Đã đọc
+                  </Button>
+                  <Button variant="outline" className="flex-1">
+                    <Link className="h-4 w-4 mr-2" />
+                    Chia sẻ
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
