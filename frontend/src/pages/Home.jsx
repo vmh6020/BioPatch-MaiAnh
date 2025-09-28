@@ -78,7 +78,7 @@ const Home = () => {
                 />
               </div>
               <div className="text-sm text-slate-600 mt-2 animate-slide-up">
-                Cải thiện <AnimatedCounter target={mockRecoveryData.dailyImprovement} suffix="%" duration={1500} />% so với hôm qua
+                Cải thiện <AnimatedCounter target={mockRecoveryData.dailyImprovement} suffix="%" duration={1500} /> so với hôm qua
               </div>
               <Progress 
                 value={mockRecoveryData.currentScore} 
