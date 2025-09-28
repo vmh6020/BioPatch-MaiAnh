@@ -11,6 +11,8 @@ const Recommendations = () => {
   const [selectedExercise, setSelectedExercise] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [completedRecommendations, setCompletedRecommendations] = useState([]);
+  const [guideContent, setGuideContent] = useState(null);
+  const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
 
   // Enhanced mock recommendations with interactive content
   const enhancedRecommendations = [
