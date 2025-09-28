@@ -184,11 +184,11 @@ const Home = () => {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="animate-slide-up" style={{animationDelay: '0.6s'}}>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Cảnh báo gần đây</CardTitle>
             {unreadAlerts.length > 0 && (
-              <Badge variant="destructive">
+              <Badge variant="destructive" className="animate-pulse">
                 {unreadAlerts.length} mới
               </Badge>
             )}
@@ -196,21 +196,24 @@ const Home = () => {
           <CardContent>
             {unreadAlerts.length > 0 ? (
               <div className="space-y-3">
-                {unreadAlerts.slice(0, 3).map((alert) => (
-                  <div key={alert.id} className="flex items-start space-x-3 p-3 bg-yellow-50 rounded-lg">
-                    <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-slate-900">{alert.title}</p>
-                      <p className="text-xs text-slate-600">{alert.message}</p>
-                    </div>
-                  </div>
+                {unreadAlerts.slice(0, 2).map((alert) => (
+                  <EnhancedAlertCard
+                    key={alert.id}
+                    alert={alert}
+                    onResolve={handleResolveAlert}
+                  />
                 ))}
-                <Button variant="link" className="text-sm p-0">
+                <Button variant="link" className="text-sm p-0 hover:text-slate-900 transition-colors">
                   Xem tất cả cảnh báo →
                 </Button>
               </div>
             ) : (
-              <p className="text-sm text-slate-600">Không có cảnh báo mới</p>
+              <div className="text-center py-8">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <div className="w-8 h-8 bg-green-500 rounded-full animate-pulse"></div>
+                </div>
+                <p className="text-sm text-slate-600">Không có cảnh báo mới</p>
+              </div>
             )}
           </CardContent>
         </Card>
