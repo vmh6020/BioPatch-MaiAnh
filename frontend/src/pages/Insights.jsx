@@ -54,21 +54,75 @@ const Insights = () => {
   }, []);
 
   const EMGChart = ({ data }) => {
+    const maxValue = Math.max(...data.map(d => d.value));
+    const minValue = Math.min(...data.map(d => d.value));
+    const avgValue = (data.reduce((sum, d) => sum + d.value, 0) / data.length).toFixed(1);
+    const peakTimes = data.filter(d => d.value > avgValue * 1.2).map(d => d.time);
+
     return (
       <div className="space-y-4">
-        <div>
-          <InteractiveChart
-            data={data}
-            xKey="time"
-            yKey="value"
-            color="#ef4444"
-            title="EMG RMS (µV)"
-          />
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-lg font-semibold">Biểu đồ EMG - Điện cơ đồ</h3>
+          <div className="flex items-center space-x-2">
+            <Badge variant="secondary" className="bg-red-100 text-red-700">
+              <AlertCircle className="h-3 w-3 mr-1" />
+              Highlight Peaks
+            </Badge>
+          </div>
         </div>
-        <div className="bg-red-50 p-3 rounded-lg">
+        
+        {/* EMG Bar Chart */}
+        <div className="w-full h-48 bg-slate-50 rounded-lg p-4">
+          <div className="flex items-end justify-between h-full space-x-1">
+            {data.map((item, index) => {
+              const height = (item.value / maxValue) * 100;
+              const isPeak = item.value > avgValue * 1.2;
+              return (
+                <div key={index} className="flex-1 flex flex-col items-center relative">
+                  <div className="relative">
+                    {isPeak && (
+                      <div className="absolute -top-8 left-1/2 transform -translate-x-1/2">
+                        <AlertCircle className="h-4 w-4 text-red-500" />
+                      </div>
+                    )}
+                    <div 
+                      className={`w-full rounded-t transition-all duration-300 ${
+                        isPeak ? 'bg-red-400 shadow-lg' : 'bg-gray-300'
+                      }`}
+                      style={{ height: `${height}%`, minHeight: '4px' }}
+                    ></div>
+                  </div>
+                  <div className="text-xs text-slate-500 mt-1 transform -rotate-45 origin-left">
+                    {item.time}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Statistics */}
+        <div className="grid grid-cols-3 gap-4 my-4">
+          <div className="text-center p-3 bg-white rounded-lg border">
+            <div className="text-2xl font-bold text-slate-800">{maxValue} µV</div>
+            <div className="text-sm text-slate-600">Giá trị cao nhất</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded-lg border">
+            <div className="text-2xl font-bold text-slate-800">{minValue} µV</div>
+            <div className="text-sm text-slate-600">Giá trị thấp nhất</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded-lg border">
+            <div className="text-2xl font-bold text-slate-800">{avgValue} µV</div>
+            <div className="text-sm text-slate-600">Trung bình</div>
+          </div>
+        </div>
+
+        {/* Analysis */}
+        <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
           <p className="text-sm text-red-800">
-            <strong>Phân tích:</strong> Mức EMG cao vào buổi sáng cho thấy cơ bắp căng thẳng. 
-            AI khuyến nghị tập giãn cơ và liệu pháp TENS cường độ thấp.
+            <strong>Phân tích:</strong> Phát hiện {peakTimes.length} đỉnh căng cơ trong ngày, 
+            tập trung vào các khung giờ {peakTimes.slice(0, 3).join(', ')}. 
+            Mức EMG ổn định ở các thời điểm còn lại.
           </p>
         </div>
       </div>
