@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Insights from "./pages/Insights";
 import TherapyReport from "./pages/TherapyReport";
+import TherapySession from "./pages/TherapySession";
 import Recommendations from "./pages/Recommendations";
 import Progress from "./pages/Progress";
 import Alerts from "./pages/Alerts";
