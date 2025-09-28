@@ -185,10 +185,15 @@ const Recommendations = () => {
 
       {/* Recommendations Grid */}
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-slate-900">Khuyến nghị cho ngày mai</h2>
+        <h2 className="text-xl font-semibold text-slate-900">Khuyến nghị cho bạn</h2>
         
-        {mockRecommendations.map((rec, index) => (
-          <Card key={index} className="hover:shadow-md transition-shadow">
+        {enhancedRecommendations.map((rec, index) => (
+          <Card 
+            key={rec.id} 
+            className={`hover:shadow-lg transition-all duration-300 ${
+              isCompleted(rec.id) ? 'bg-green-50 border-green-200' : 'hover:shadow-md'
+            }`}
+          >
             <CardContent className="p-6">
               <div className="flex items-start space-x-4">
                 <div className="flex-shrink-0">
@@ -196,9 +201,13 @@ const Recommendations = () => {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between">
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-3">
-                        <h3 className="font-semibold text-slate-900">{rec.title}</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-3 flex-wrap">
+                        <h3 className={`font-semibold ${
+                          isCompleted(rec.id) ? 'text-green-800 line-through' : 'text-slate-900'
+                        }`}>
+                          {rec.title}
+                        </h3>
                         <Badge className={getPriorityColor(rec.priority)}>
                           {rec.priority === 'high' ? 'Ưu tiên cao' : 
                            rec.priority === 'medium' ? 'Ưu tiên trung bình' : 'Ưu tiên thấp'}
@@ -206,18 +215,64 @@ const Recommendations = () => {
                         <Badge variant="outline">
                           {getTypeLabel(rec.type)}
                         </Badge>
+                        {isCompleted(rec.id) && (
+                          <Badge className="bg-green-100 text-green-800">
+                            <CheckCircle2 className="h-3 w-3 mr-1" />
+                            Hoàn thành
+                          </Badge>
+                        )}
                       </div>
-                      <p className="text-slate-600">{rec.description}</p>
-                      {rec.videoUrl && (
-                        <Button variant="link" className="p-0 h-auto text-blue-600">
-                          <ExternalLink className="h-4 w-4 mr-1" />
-                          Xem hướng dẫn video
-                        </Button>
+                      <p className={`${
+                        isCompleted(rec.id) ? 'text-green-600' : 'text-slate-600'
+                      }`}>
+                        {rec.description}
+                      </p>
+                      
+                      {/* Interactive Action Buttons */}
+                      {!isCompleted(rec.id) && (
+                        <div className="flex space-x-3">
+                          <Button 
+                            onClick={() => handleActionClick(rec)}
+                            className="bg-blue-600 hover:bg-blue-700 text-white text-sm"
+                            size="sm"
+                          >
+                            {rec.actionType === 'exercise' && <Play className="h-4 w-4 mr-1" />}
+                            {rec.actionType === 'article' && <BookOpen className="h-4 w-4 mr-1" />}
+                            {rec.actionType === 'guide' && <BookOpen className="h-4 w-4 mr-1" />}
+                            {rec.actionType === 'therapy_setting' && <Heart className="h-4 w-4 mr-1" />}
+                            {rec.actionText}
+                          </Button>
+                          
+                          {rec.videoUrl && (
+                            <Button variant="outline" size="sm" className="text-red-600 border-red-300">
+                              <Play className="h-4 w-4 mr-1" />
+                              Video hướng dẫn
+                            </Button>
+                          )}
+                          
+                          {rec.content && (
+                            <Button variant="ghost" size="sm" className="text-blue-600">
+                              <Link className="h-4 w-4 mr-1" />
+                              Chi tiết
+                            </Button>
+                          )}
+                        </div>
                       )}
                     </div>
-                    <Button variant="outline" size="sm">
-                      <CheckCircle2 className="h-4 w-4 mr-1" />
-                      Đã thực hiện
+                    
+                    {/* Mark as Completed Button */}
+                    <div className="flex space-x-2">
+                      {!isCompleted(rec.id) && (
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => markAsCompleted(rec.id)}
+                          className="hover:bg-green-50 hover:border-green-300"
+                        >
+                          <CheckCircle2 className="h-4 w-4 mr-1" />
+                          Hoàn thành
+                        </Button>
+                      )}
                     </Button>
                   </div>
                 </div>
