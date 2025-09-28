@@ -130,22 +130,105 @@ const Insights = () => {
   };
 
   const TemperatureChart = ({ data }) => {
+    const maxValue = Math.max(...data.map(d => d.value));
+    const minValue = Math.min(...data.map(d => d.value));
+    const avgValue = (data.reduce((sum, d) => sum + d.value, 0) / data.length).toFixed(1);
+    const peakTime = data.find(d => d.value === maxValue)?.time || "08:00";
+
+    // Generate inflammation level data based on temperature
+    const inflammationData = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'].map(time => {
+      const temp = data.find(d => d.time === time)?.value || 36.8;
+      let level = 'green'; // mild
+      if (temp > 37.3) level = 'red'; // high
+      else if (temp > 37.0) level = 'yellow'; // moderate
+      return { time, level, temp };
+    });
+
     return (
-      <div className="space-y-4">
-        <div>
-          <InteractiveChart
-            data={data}
-            xKey="time"
-            yKey="value"
-            color="#f59e0b"
-            title="Nhiệt độ (°C)"
-          />
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+          <h3 className="text-lg font-semibold">Nhiệt độ vùng đau</h3>
+          <div className="flex items-center space-x-2">
+            <button className="p-1 hover:bg-gray-100 rounded"><Search className="h-4 w-4" /></button>
+            <button className="p-1 hover:bg-gray-100 rounded"><ZoomIn className="h-4 w-4" /></button>
+            <button className="p-1 hover:bg-gray-100 rounded"><RefreshCw className="h-4 w-4" /></button>
+          </div>
         </div>
-        <div className="bg-amber-50 p-3 rounded-lg">
+        
+        {/* Temperature Bar Chart */}
+        <div className="w-full h-48 bg-slate-50 rounded-lg p-4">
+          <div className="flex items-end justify-between h-full space-x-2">
+            {data.map((item, index) => {
+              const height = ((item.value - 36.0) / (38.0 - 36.0)) * 100;
+              return (
+                <div key={index} className="flex-1 flex flex-col items-center">
+                  <div 
+                    className="w-full bg-amber-400 rounded-t transition-all duration-300"
+                    style={{ height: `${Math.max(height, 5)}%` }}
+                  ></div>
+                  <div className="text-xs text-slate-500 mt-1 transform -rotate-45 origin-left">
+                    {item.time}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Statistics */}
+        <div className="grid grid-cols-3 gap-4">
+          <div className="text-center p-3 bg-white rounded-lg border">
+            <div className="text-2xl font-bold text-slate-800">{maxValue.toFixed(1)}°C</div>
+            <div className="text-sm text-slate-600">Giá trị cao nhất</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded-lg border">
+            <div className="text-2xl font-bold text-slate-800">{minValue.toFixed(1)}°C</div>
+            <div className="text-sm text-slate-600">Giá trị thấp nhất</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded-lg border">
+            <div className="text-2xl font-bold text-slate-800">{avgValue}°C</div>
+            <div className="text-sm text-slate-600">Trung bình</div>
+          </div>
+        </div>
+
+        {/* Analysis */}
+        <div className="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-400">
           <p className="text-sm text-amber-800">
-            <strong>Phân tích:</strong> Nhiệt độ tăng nhẹ trong các khu vực viêm. 
-            AI điều chỉnh liệu pháp để tối ưu hiệu quả chữa trị.
+            <strong>Phân tích:</strong> Nhiệt độ đạt đỉnh vào {peakTime} ({maxValue.toFixed(1)}°C) cho thấy viêm cao. 
+            Xu hướng giảm dần về cuối ngày là dấu hiệu tích cực.
           </p>
+        </div>
+
+        {/* Inflammation Level Over Time */}
+        <div className="bg-white p-4 rounded-lg border">
+          <h4 className="font-medium text-slate-800 mb-3">Mức độ viêm theo thời gian</h4>
+          <div className="flex justify-between items-center mb-3">
+            {inflammationData.map((item, index) => (
+              <div key={index} className="flex flex-col items-center">
+                <div 
+                  className={`w-8 h-8 rounded shadow-sm ${
+                    item.level === 'green' ? 'bg-green-300' : 
+                    item.level === 'yellow' ? 'bg-yellow-300' : 'bg-red-300'
+                  }`}
+                ></div>
+                <div className="text-xs text-slate-500 mt-1">{item.time}</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-center space-x-6 text-xs text-slate-600 mt-4">
+            <div className="flex items-center space-x-1">
+              <div className="w-3 h-3 bg-green-300 rounded"></div>
+              <span>Viêm nhẹ</span>
+            </div>
+            <div className="flex items-center space-x-1">
+              <div className="w-3 h-3 bg-yellow-300 rounded"></div>
+              <span>Viêm trung bình</span>
+            </div>
+            <div className="flex items-center space-x-1">
+              <div className="w-3 h-3 bg-red-300 rounded"></div>
+              <span>Viêm cao</span>
+            </div>
+          </div>
         </div>
       </div>
     );
