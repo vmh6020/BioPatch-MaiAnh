@@ -198,7 +198,7 @@ const TherapyReport = () => {
           <CardContent className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center p-4 bg-blue-50 rounded-lg">
-                <div className="text-2xl font-bold text-blue-700">{mockTherapyReport.averageFrequency}</div>
+                <div className="text-2xl font-bold text-blue-700">{reportData.averageFrequency || mockTherapyReport.averageFrequency}</div>
                 <div className="text-sm text-blue-600">Hz</div>
                 <div className="text-xs text-slate-600 mt-1">Tần số trung bình</div>
               </div>
