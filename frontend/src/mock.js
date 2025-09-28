@@ -112,11 +112,28 @@ export const mockAlerts = [
 ];
 
 export const mockUserProfile = {
+  fullName: "Nguyễn Văn An",
+  age: 35,
+  height: 175, // cm
+  weight: 70, // kg
+  gender: "Nam",
   therapyProfile: "Đau cổ do stress",
   painLocation: "Vùng cổ và vai",
   painLevel: 6, // VAS scale 0-10
-  age: 35,
-  conditions: ["Căng thẳng cơ", "Đau mãn tính"]
+  conditions: ["Căng thẳng cơ", "Đau mãn tính"],
+  profileSettings: {
+    tens: {
+      frequency: 85, // Hz
+      intensity: 65, // %
+      pulseWidth: 250, // microseconds
+      duration: 25 // minutes
+    },
+    microcurrent: {
+      frequency: 0.5, // Hz
+      intensity: 500, // µA
+      duration: 60 // minutes
+    }
+  }
 };
 
 export const mockVitalSigns = {
