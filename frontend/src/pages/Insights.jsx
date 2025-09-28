@@ -198,15 +198,15 @@ const Insights = () => {
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="emg" className="flex items-center space-x-2">
             <Activity className="h-4 w-4" />
-            <span>EMG Signal</span>
+            <span>Tín hiệu EMG</span>
           </TabsTrigger>
           <TabsTrigger value="temperature" className="flex items-center space-x-2">
             <Thermometer className="h-4 w-4" />
-            <span>Nhiệt độ</span>
+            <span>Nhiệt độ vùng đau</span>
           </TabsTrigger>
           <TabsTrigger value="activity" className="flex items-center space-x-2">
             <Zap className="h-4 w-4" />
-            <span>Hoạt động</span>
+            <span>Hoạt động và trị liệu</span>
           </TabsTrigger>
         </TabsList>
 
