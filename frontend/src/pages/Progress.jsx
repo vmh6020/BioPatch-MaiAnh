@@ -12,24 +12,46 @@ const Progress = () => {
     return (
       <div className="space-y-2">
         <h4 className="text-sm font-medium text-slate-700">{label}</h4>
-        <div className="flex items-end space-x-2 h-32">
+        <div className="flex items-end space-x-2 h-32 bg-slate-50 rounded-lg p-3">
           {data.map((item, index) => {
-            const height = (item[dataKey] / maxValue) * 100;
+            const height = (item[dataKey] / maxValue) * 80;
+            const isImprovement = index > 0 && item[dataKey] > data[index - 1][dataKey];
             return (
-              <div key={index} className="flex-1 flex flex-col items-center">
+              <div key={index} className="flex-1 flex flex-col items-center group cursor-pointer">
                 <div 
-                  className={`w-full ${color} rounded-t`}
-                  style={{ height: `${height}%` }}
-                ></div>
-                <div className="text-xs text-slate-500 mt-1 text-center">
+                  className={`w-full ${color} rounded-t transition-all duration-300 transform group-hover:scale-105 shadow-sm`}
+                  style={{ 
+                    height: `${height + 10}px`,
+                    background: isImprovement 
+                      ? `linear-gradient(to top, ${color.replace('bg-', '#')}, #10b981)`
+                      : `linear-gradient(to top, ${color.replace('bg-', '#')}, ${color.replace('bg-', '#').replace('500', '300')})`
+                  }}
+                >
+                  {isImprovement && (
+                    <div className="w-full h-1 bg-green-400 rounded-t animate-pulse"></div>
+                  )}
+                </div>
+                <div className="text-xs text-slate-500 mt-1 text-center transition-all group-hover:text-slate-700 group-hover:font-medium">
                   {item.week}
                 </div>
-                <div className="text-xs font-medium text-slate-700">
+                <div className="text-xs font-medium text-slate-700 opacity-0 group-hover:opacity-100 transition-opacity">
                   {item[dataKey]}
+                  {isImprovement && <span className="text-green-600 ml-1">↗</span>}
                 </div>
               </div>
             );
           })}
+        </div>
+        {/* Color Legend */}
+        <div className="flex items-center justify-center space-x-4 text-xs text-slate-500">
+          <div className="flex items-center space-x-1">
+            <div className={`w-3 h-3 ${color} rounded`}></div>
+            <span>Bình thường</span>
+          </div>
+          <div className="flex items-center space-x-1">
+            <div className="w-3 h-3 bg-green-400 rounded"></div>
+            <span>Cải thiện</span>
+          </div>
         </div>
       </div>
     );
