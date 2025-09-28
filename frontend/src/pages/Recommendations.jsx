@@ -125,6 +125,34 @@ const Recommendations = () => {
     }
   };
 
+  const handleActionClick = (recommendation) => {
+    switch (recommendation.actionType) {
+      case 'exercise':
+        setSelectedExercise(recommendation.exercise);
+        setIsModalOpen(true);
+        break;
+      case 'article':
+      case 'guide':
+        // Open content modal or navigate to detailed page
+        alert(`Đang mở: ${recommendation.content.title}`);
+        break;
+      case 'therapy_setting':
+        // Navigate to therapy settings
+        alert('Đang chuyển đến cài đặt liệu pháp...');
+        break;
+      default:
+        if (recommendation.videoUrl) {
+          alert('Đang mở video hướng dẫn...');
+        }
+    }
+  };
+
+  const markAsCompleted = (id) => {
+    setCompletedRecommendations(prev => [...prev, id]);
+  };
+
+  const isCompleted = (id) => completedRecommendations.includes(id);
+
   return (
     <div className="space-y-6">
       {/* Header */}
