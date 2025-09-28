@@ -23,12 +23,12 @@ export const mockEMGData = [
 ];
 
 export const mockTemperatureData = [
-  { time: "00:00", temperature: 36.8, inflammation: "low" },
-  { time: "04:00", temperature: 37.2, inflammation: "medium" },
-  { time: "08:00", temperature: 37.6, inflammation: "high" },
-  { time: "12:00", temperature: 37.4, inflammation: "medium" },
-  { time: "16:00", temperature: 37.1, inflammation: "medium" },
-  { time: "20:00", temperature: 36.9, inflammation: "low" }
+  { time: "00:00", value: 36.8, temperature: 36.8, inflammation: "low" },
+  { time: "04:00", value: 37.2, temperature: 37.2, inflammation: "medium" },
+  { time: "08:00", value: 37.6, temperature: 37.6, inflammation: "high" },
+  { time: "12:00", value: 37.4, temperature: 37.4, inflammation: "medium" },
+  { time: "16:00", value: 37.1, temperature: 37.1, inflammation: "medium" },
+  { time: "20:00", value: 36.9, temperature: 36.9, inflammation: "low" }
 ];
 
 export const mockActivityData = [
