@@ -582,17 +582,26 @@ const Profile = () => {
             <CardContent>
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                  <div className="p-4 bg-blue-50 rounded-lg">
+                  <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                     <div className="text-2xl font-bold text-blue-700">28</div>
                     <div className="text-sm text-blue-600">Ngày điều trị</div>
+                    <div className="text-xs text-blue-500 mt-1">
+                      Cập nhật: {new Date().toLocaleDateString('vi-VN')}
+                    </div>
                   </div>
-                  <div className="p-4 bg-green-50 rounded-lg">
+                  <div className="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
                     <div className="text-2xl font-bold text-green-700">180</div>
                     <div className="text-sm text-green-600">Giờ liệu pháp</div>
+                    <div className="text-xs text-green-500 mt-1">
+                      Hôm nay: 3.5 giờ
+                    </div>
                   </div>
-                  <div className="p-4 bg-purple-50 rounded-lg">
+                  <div className="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-500">
                     <div className="text-2xl font-bold text-purple-700">43%</div>
                     <div className="text-sm text-purple-600">Cải thiện đau</div>
+                    <div className="text-xs text-purple-500 mt-1">
+                      So với tuần trước
+                    </div>
                   </div>
                 </div>
 
