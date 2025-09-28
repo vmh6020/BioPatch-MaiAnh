@@ -222,28 +222,39 @@ const Profile = () => {
                       {isEditing ? painLevel[0] : profile.painLevel}
                     </div>
                     {isEditing ? (
-                      <Slider
-                        value={painLevel}
-                        onValueChange={setPainLevel}
-                        max={10}
-                        step={1}
-                        className="w-full"
-                      />
+                      <div className="space-y-3">
+                        <Slider
+                          value={painLevel}
+                          onValueChange={setPainLevel}
+                          max={10}
+                          step={1}
+                          className="w-full"
+                        />
+                        {/* Real-time progress bar */}
+                        <div className="w-full bg-slate-200 h-3 rounded">
+                          <div 
+                            className="bg-red-500 h-3 rounded transition-all duration-300"
+                            style={{ width: `${(painLevel[0] / 10) * 100}%` }}
+                          />
+                        </div>
+                        {/* Progress indicator */}
+                        <div className="text-sm text-slate-600">
+                          Tiến triển: {painLevel[0] !== profile.painLevel && (
+                            <span className={`font-medium ${painLevel[0] < profile.painLevel ? 'text-green-600' : 'text-red-600'}`}>
+                              {painLevel[0] < profile.painLevel ? '↓' : '↑'} 
+                              {Math.abs(painLevel[0] - profile.painLevel)} điểm
+                            </span>
+                          )}
+                          {painLevel[0] === profile.painLevel && (
+                            <span className="text-slate-500">Không thay đổi</span>
+                          )}
+                        </div>
+                      </div>
                     ) : (
                       <div className="w-full bg-slate-200 h-3 rounded">
                         <div 
                           className="bg-red-500 h-3 rounded transition-all duration-300"
                           style={{ width: `${(profile.painLevel / 10) * 100}%` }}
-                        />
-                      </div>
-                    )}
-                    
-                    {/* Progress bar that shows current slider value when editing */}
-                    {isEditing && (
-                      <div className="w-full bg-slate-200 h-3 rounded mt-2">
-                        <div 
-                          className="bg-red-500 h-3 rounded transition-all duration-300"
-                          style={{ width: `${(painLevel[0] / 10) * 100}%` }}
                         />
                       </div>
                     )}
