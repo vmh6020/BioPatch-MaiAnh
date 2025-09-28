@@ -115,6 +115,27 @@ code {
   90% { transform: translateY(-2px); }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes chart-bar-grow {
+  0% { height: 20px; transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes data-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+    transform: scale(1.02);
+  }
+}
+
 /* Utility Classes */
 .animate-float {
   animation: float 3s ease-in-out infinite;
