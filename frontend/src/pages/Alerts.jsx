@@ -372,21 +372,39 @@ const Alerts = () => {
                   <div className="font-medium">Âm thanh cảnh báo</div>
                   <div className="text-sm text-slate-600">Phát âm thanh khi có cảnh báo mức cao</div>
                 </div>
-                <input type="checkbox" defaultChecked className="rounded" />
+                <input 
+                  type="checkbox" 
+                  checked={alertSettings.soundAlerts}
+                  onChange={(e) => handleSettingChange('soundAlerts', e.target.checked)}
+                  disabled={!isEditingSettings}
+                  className="rounded"
+                />
               </div>
               <div className="flex items-center justify-between">
                 <div>
                   <div className="font-medium">Thông báo email</div>
                   <div className="text-sm text-slate-600">Gửi email cho các cảnh báo nghiêm trọng</div>
                 </div>
-                <input type="checkbox" className="rounded" />
+                <input 
+                  type="checkbox" 
+                  checked={alertSettings.emailAlerts}
+                  onChange={(e) => handleSettingChange('emailAlerts', e.target.checked)}
+                  disabled={!isEditingSettings}
+                  className="rounded"
+                />
               </div>
               <div className="flex items-center justify-between">
                 <div>
                   <div className="font-medium">Thông báo SMS</div>
                   <div className="text-sm text-slate-600">Gửi SMS khẩn cấp</div>
                 </div>
-                <input type="checkbox" className="rounded" />
+                <input 
+                  type="checkbox" 
+                  checked={alertSettings.smsAlerts}
+                  onChange={(e) => handleSettingChange('smsAlerts', e.target.checked)}
+                  disabled={!isEditingSettings}
+                  className="rounded"
+                />
               </div>
             </CardContent>
           </Card>
