@@ -113,6 +113,14 @@ const Home = () => {
         </CardContent>
       </Card>
 
+      {/* BLE Device Connection */}
+      <div className="mb-6">
+        <BLESimulation 
+          onDataUpdate={handleBLEDataUpdate}
+          isActive={isTherapyActive}
+        />
+      </div>
+
       {/* Vital Signs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="hover:shadow-lg transition-smooth animate-slide-up" style={{animationDelay: '0.1s'}}>
@@ -122,8 +130,8 @@ const Home = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              <AnimatedCounter target={mockVitalSigns.emg.rms} duration={1800} /> 
-              <span className="text-sm font-normal text-slate-500"> {mockVitalSigns.emg.unit}</span>
+              <AnimatedCounter target={realTimeData.emg.rms || 0} duration={1800} /> 
+              <span className="text-sm font-normal text-slate-500"> {realTimeData.emg.unit}</span>
             </div>
             <p className="text-xs text-slate-600">Mức độ co cơ</p>
           </CardContent>
@@ -136,10 +144,10 @@ const Home = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              <AnimatedCounter target={mockVitalSigns.ppg.heartRate} duration={2000} />
-              <span className="text-sm font-normal text-slate-500"> {mockVitalSigns.ppg.unit}</span>
+              <AnimatedCounter target={realTimeData.ppg.heartRate || 0} duration={2000} />
+              <span className="text-sm font-normal text-slate-500"> {realTimeData.ppg.unit}</span>
             </div>
-            <p className="text-xs text-slate-600">HRV: {mockVitalSigns.ppg.hrv}ms</p>
+            <p className="text-xs text-slate-600">HRV: {realTimeData.ppg.hrv || 0}ms</p>
           </CardContent>
         </Card>
 
@@ -150,10 +158,10 @@ const Home = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              <AnimatedCounter target={mockVitalSigns.eda.amplitude} duration={1600} />
-              <span className="text-sm font-normal text-slate-500"> {mockVitalSigns.eda.unit}</span>
+              <AnimatedCounter target={realTimeData.eda.amplitude || 0} duration={1600} />
+              <span className="text-sm font-normal text-slate-500"> {realTimeData.eda.unit}</span>
             </div>
-            <p className="text-xs text-slate-600">Peak: {mockVitalSigns.eda.peakCount}</p>
+            <p className="text-xs text-slate-600">Peak: {realTimeData.eda.peakCount || 0}</p>
           </CardContent>
         </Card>
 
@@ -163,9 +171,11 @@ const Home = () => {
             <Thermometer className="h-4 w-4 text-orange-600 animate-float" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">37.2°C</div>
+            <div className="text-2xl font-bold">
+              <AnimatedCounter target={realTimeData.temperature || 0} duration={1500} />°C
+            </div>
             <Badge variant="secondary" className="text-xs animate-pulse-slow">
-              Viêm nhẹ
+              {realTimeData.temperature > 37.5 ? 'Viêm cao' : realTimeData.temperature > 37 ? 'Viêm nhẹ' : 'Bình thường'}
             </Badge>
           </CardContent>
         </Card>
