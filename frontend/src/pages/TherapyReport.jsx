@@ -131,7 +131,7 @@ const TherapyReport = () => {
             <Zap className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockTherapyReport.microcurrentMinutes} phút</div>
+            <div className="text-2xl font-bold">{reportData.microcurrentMinutes} phút</div>
             <p className="text-xs text-slate-600">{microcurrentPercentage.toFixed(1)}% tổng thời gian</p>
           </CardContent>
         </Card>
