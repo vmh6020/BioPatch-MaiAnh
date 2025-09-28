@@ -162,6 +162,19 @@ code {
   animation: bounce-soft 1s ease-in-out;
 }
 
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-chart-bar {
+  animation: chart-bar-grow 0.8s ease-out;
+  transform-origin: bottom;
+}
+
+.animate-data-pulse {
+  animation: data-pulse 2s ease-in-out infinite;
+}
+
 /* Recovery Score Animation */
 .recovery-score-glow {
   animation: pulse-slow 2s ease-in-out infinite;
