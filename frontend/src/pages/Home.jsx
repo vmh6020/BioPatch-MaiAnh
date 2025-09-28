@@ -9,6 +9,7 @@ import { mockRecoveryData, mockVitalSigns, mockAlerts } from '../mock';
 import AnimatedCounter from '../components/AnimatedCounter';
 import PainLevelDialog from '../components/PainLevelDialog';
 import EnhancedAlertCard from '../components/EnhancedAlertCard';
+import BLESimulation from '../components/BLESimulation';
 
 const Home = () => {
   const navigate = useNavigate();
