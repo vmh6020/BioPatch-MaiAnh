@@ -13,7 +13,7 @@ import sys
 import os
 
 # Backend URL from frontend environment
-BACKEND_URL = "https://therapy-tracker-10.preview.emergentagent.com/api"
+BACKEND_URL = "https://troubleshoot-app-3.preview.emergentagent.com/api"
 
 class BioPatchTester:
     def __init__(self):
