@@ -239,8 +239,20 @@ const Alerts = () => {
 
         <TabsContent value="settings" className="space-y-6">
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Cài đặt ngưỡng cảnh báo</CardTitle>
+              <div className="flex items-center space-x-2">
+                {lastSaved && (
+                  <Badge variant="secondary" className="text-xs">
+                    Lưu lúc: {lastSaved.toLocaleTimeString('vi-VN')}
+                  </Badge>
+                )}
+                {!isEditingSettings && (
+                  <Button size="sm" variant="outline" onClick={handleEditSettings}>
+                    Chỉnh sửa
+                  </Button>
+                )}
+              </div>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -251,25 +263,37 @@ const Alerts = () => {
                       <span className="text-sm">Nhịp tim tối đa (BPM)</span>
                       <input 
                         type="number" 
-                        value="120" 
-                        className="w-20 px-2 py-1 border rounded text-sm"
+                        value={alertSettings.heartRateMax}
+                        onChange={(e) => handleSettingChange('heartRateMax', parseInt(e.target.value))}
+                        disabled={!isEditingSettings}
+                        className={`w-20 px-2 py-1 border rounded text-sm ${
+                          !isEditingSettings ? 'bg-slate-100 cursor-not-allowed' : ''
+                        }`}
                       />
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-sm">Nhiệt độ cảnh báo (°C)</span>
                       <input 
                         type="number" 
-                        value="38.5" 
+                        value={alertSettings.temperatureWarning}
+                        onChange={(e) => handleSettingChange('temperatureWarning', parseFloat(e.target.value))}
+                        disabled={!isEditingSettings}
                         step="0.1"
-                        className="w-20 px-2 py-1 border rounded text-sm"
+                        className={`w-20 px-2 py-1 border rounded text-sm ${
+                          !isEditingSettings ? 'bg-slate-100 cursor-not-allowed' : ''
+                        }`}
                       />
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-sm">EMG cao bất thường (µV)</span>
                       <input 
                         type="number" 
-                        value="100" 
-                        className="w-20 px-2 py-1 border rounded text-sm"
+                        value={alertSettings.emgHigh}
+                        onChange={(e) => handleSettingChange('emgHigh', parseInt(e.target.value))}
+                        disabled={!isEditingSettings}
+                        className={`w-20 px-2 py-1 border rounded text-sm ${
+                          !isEditingSettings ? 'bg-slate-100 cursor-not-allowed' : ''
+                        }`}
                       />
                     </div>
                   </div>
@@ -282,34 +306,59 @@ const Alerts = () => {
                       <span className="text-sm">Điện trở da thấp (kΩ)</span>
                       <input 
                         type="number" 
-                        value="5" 
-                        className="w-20 px-2 py-1 border rounded text-sm"
+                        value={alertSettings.skinResistanceLow}
+                        onChange={(e) => handleSettingChange('skinResistanceLow', parseInt(e.target.value))}
+                        disabled={!isEditingSettings}
+                        className={`w-20 px-2 py-1 border rounded text-sm ${
+                          !isEditingSettings ? 'bg-slate-100 cursor-not-allowed' : ''
+                        }`}
                       />
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-sm">Pin yếu (%)</span>
                       <input 
                         type="number" 
-                        value="15" 
-                        className="w-20 px-2 py-1 border rounded text-sm"
+                        value={alertSettings.batteryLow}
+                        onChange={(e) => handleSettingChange('batteryLow', parseInt(e.target.value))}
+                        disabled={!isEditingSettings}
+                        className={`w-20 px-2 py-1 border rounded text-sm ${
+                          !isEditingSettings ? 'bg-slate-100 cursor-not-allowed' : ''
+                        }`}
                       />
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-sm">Mất tín hiệu (giây)</span>
                       <input 
                         type="number" 
-                        value="30" 
-                        className="w-20 px-2 py-1 border rounded text-sm"
+                        value={alertSettings.signalLoss}
+                        onChange={(e) => handleSettingChange('signalLoss', parseInt(e.target.value))}
+                        disabled={!isEditingSettings}
+                        className={`w-20 px-2 py-1 border rounded text-sm ${
+                          !isEditingSettings ? 'bg-slate-100 cursor-not-allowed' : ''
+                        }`}
                       />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex space-x-3">
-                <Button>Lưu cài đặt</Button>
-                <Button variant="outline">Khôi phục mặc định</Button>
-              </div>
+              {isEditingSettings && (
+                <div className="flex space-x-3">
+                  <Button onClick={handleSaveSettings}>Lưu cài đặt</Button>
+                  <Button variant="outline" onClick={() => setIsEditingSettings(false)}>Hủy</Button>
+                </div>
+              )}
+
+              {!isEditingSettings && (
+                <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle2 className="h-4 w-4 text-green-600" />
+                    <span className="text-sm text-green-800">
+                      Cài đặt đã được lưu và áp dụng. Click "Chỉnh sửa" để thay đổi.
+                    </span>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
 
