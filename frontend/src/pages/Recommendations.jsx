@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
-import { Lightbulb, Heart, Dumbbell, Clock, ExternalLink, CheckCircle2, Play, BookOpen, Link } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';
+import { Lightbulb, Heart, Dumbbell, Clock, ExternalLink, CheckCircle2, Play, BookOpen, Link, X } from 'lucide-react';
 import { mockRecommendations } from '../mock';
 import ExerciseModal from '../components/ExerciseModal';
 
