@@ -130,22 +130,39 @@ const Insights = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Phân tích dữ liệu</h1>
-          <p className="text-slate-600">Chi tiết tín hiệu sinh học và liệu pháp</p>
+          <p className="text-slate-600">
+            Chi tiết tín hiệu sinh học và liệu pháp 
+            <span className="text-xs text-slate-500 ml-2">
+              Cập nhật: {lastUpdated.toLocaleTimeString('vi-VN')}
+            </span>
+          </p>
         </div>
-        <div className="flex space-x-2">
-          {['24h', '7d', '30d'].map((range) => (
-            <button
-              key={range}
-              onClick={() => setSelectedTimeRange(range)}
-              className={`px-3 py-1 rounded text-sm ${
-                selectedTimeRange === range 
-                  ? 'bg-slate-900 text-white' 
-                  : 'bg-slate-200 text-slate-700'
-              }`}
-            >
-              {range}
-            </button>
-          ))}
+        <div className="flex items-center space-x-3">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={fetchInsightsData}
+            disabled={isLoading}
+            className="flex items-center space-x-2"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            <span>Làm mới</span>
+          </Button>
+          <div className="flex space-x-2">
+            {['24h', '7d', '30d'].map((range) => (
+              <button
+                key={range}
+                onClick={() => setSelectedTimeRange(range)}
+                className={`px-3 py-1 rounded text-sm transition-colors ${
+                  selectedTimeRange === range 
+                    ? 'bg-slate-900 text-white' 
+                    : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                }`}
+              >
+                {range}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
