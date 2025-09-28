@@ -40,7 +40,7 @@ const Home = () => {
     ));
   };
 
-  const unreadAlerts = mockAlerts.filter(alert => !alert.resolved);
+  const unreadAlerts = alerts.filter(alert => !alert.resolved);
 
   return (
     <div className="space-y-6">
