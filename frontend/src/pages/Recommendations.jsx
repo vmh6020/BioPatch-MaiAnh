@@ -137,8 +137,8 @@ const Recommendations = () => {
         alert(`Đang mở: ${recommendation.content.title}`);
         break;
       case 'therapy_setting':
-        // Navigate to therapy settings
-        alert('Đang chuyển đến cài đặt liệu pháp...');
+        // Navigate to therapy settings in Profile page
+        window.location.href = '/profile';
         break;
       default:
         if (recommendation.videoUrl) {
