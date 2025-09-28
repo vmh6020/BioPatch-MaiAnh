@@ -12,11 +12,15 @@ const InteractiveChart = ({
   title, 
   icon: Icon,
   unit = "",
-  analysis = "" 
+  analysis = "",
+  animated = true 
 }) => {
   const [zoomLevel, setZoomLevel] = useState(1);
   const [selectedDataPoint, setSelectedDataPoint] = useState(null);
   const [highlightPeaks, setHighlightPeaks] = useState(peaks);
+  const [animatedHeights, setAnimatedHeights] = useState([]);
+  const [isInitialized, setIsInitialized] = useState(false);
+  const chartRef = useRef(null);
 
   const maxValue = Math.max(...data.map(item => item[dataKey]));
   const minValue = Math.min(...data.map(item => item[dataKey]));
