@@ -300,7 +300,7 @@ const Progress = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {mockProgressData.weeklyTrend.map((week, index) => (
+                {progressData.weeklyTrend.map((week, index) => (
                   <div key={index} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
                     <div>
                       <div className="font-medium">{week.week}</div>
