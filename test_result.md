@@ -198,8 +198,9 @@ metadata:
 
 test_plan:
   current_focus:
+    - "Gemini 2.5 Pro AI Integration"
     - "BLE Device Simulation"
-    - "Chart Animations" 
+    - "Chart Animations"
     - "Interactive AI Suggestions"
   stuck_tasks: []
   test_all: false
