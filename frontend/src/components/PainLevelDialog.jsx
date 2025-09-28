@@ -25,12 +25,35 @@ const PainLevelDialog = ({ trigger, onSubmit }) => {
     return painEmojis.find(item => item.level === painLevel[0]) || painEmojis[5];
   };
 
-  const handleSubmit = () => {
-    onSubmit(painLevel[0]);
-    setIsOpen(false);
-    // Add haptic feedback simulation
-    if (navigator.vibrate) {
-      navigator.vibrate(50);
+  const handleSubmit = async () => {
+    try {
+      // Save pain level to backend API
+      const response = await fetch('/api/pain-levels', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          pain_level: painLevel[0],
+          timestamp: new Date().toISOString()
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to save pain level');
+      }
+
+      onSubmit(painLevel[0]);
+      setIsOpen(false);
+      // Add haptic feedback simulation
+      if (navigator.vibrate) {
+        navigator.vibrate(50);
+      }
+    } catch (error) {
+      console.error('Error saving pain level:', error);
+      // Still call onSubmit to update UI even if API call fails
+      onSubmit(painLevel[0]);
+      setIsOpen(false);
     }
   };
 
