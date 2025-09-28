@@ -7,6 +7,43 @@ import { TrendingUp, TrendingDown, Calendar, BarChart3, RefreshCw, User } from '
 import { mockProgressData } from '../mock';
 
 const Progress = () => {
+  const [progressData, setProgressData] = useState(mockProgressData);
+  const [currentPainLevel, setCurrentPainLevel] = useState(4);
+  const [lastUpdated, setLastUpdated] = useState(new Date());
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchProgressData = async () => {
+    setIsLoading(true);
+    try {
+      // Fetch profile data to get current pain level
+      const profileResponse = await fetch('/api/profile/default-user');
+      if (profileResponse.ok) {
+        const profileData = await profileResponse.json();
+        setCurrentPainLevel(profileData.pain_level || 4);
+        
+        // Update the latest week with current pain level
+        const updatedWeeklyTrend = [...progressData.weeklyTrend];
+        if (updatedWeeklyTrend.length > 0) {
+          updatedWeeklyTrend[updatedWeeklyTrend.length - 1].painLevel = profileData.pain_level || 4;
+        }
+        
+        setProgressData({
+          ...progressData,
+          weeklyTrend: updatedWeeklyTrend
+        });
+      }
+      
+      setLastUpdated(new Date());
+    } catch (error) {
+      console.error('Error fetching progress data:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProgressData();
+  }, []);
   const SimpleBarChart = ({ data, dataKey, color, label }) => {
     const maxValue = Math.max(...data.map(item => item[dataKey]));
     
