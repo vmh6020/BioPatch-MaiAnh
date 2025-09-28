@@ -311,8 +311,8 @@ const Progress = () => {
                     <div className="text-right">
                       {index > 0 && (
                         <div className="text-sm">
-                          {mockProgressData.weeklyTrend[index].recoveryIndex > 
-                           mockProgressData.weeklyTrend[index-1].recoveryIndex ? (
+                          {progressData.weeklyTrend[index].recoveryIndex > 
+                           progressData.weeklyTrend[index-1].recoveryIndex ? (
                             <Badge className="bg-green-100 text-green-800">Cải thiện</Badge>
                           ) : (
                             <Badge className="bg-yellow-100 text-yellow-800">Ổn định</Badge>
