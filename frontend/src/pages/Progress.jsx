@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Badge } from '../components/ui/badge';
-import { TrendingUp, TrendingDown, Calendar, BarChart3 } from 'lucide-react';
+import { Button } from '../components/ui/button';
+import { TrendingUp, TrendingDown, Calendar, BarChart3, RefreshCw, User } from 'lucide-react';
 import { mockProgressData } from '../mock';
 
 const Progress = () => {
