@@ -175,7 +175,7 @@ const TherapyReport = () => {
                   <Zap className="h-4 w-4 text-green-600 mr-2" />
                   Microcurrent (Phục hồi)
                 </span>
-                <span className="text-sm text-slate-600">{mockTherapyReport.microcurrentMinutes} phút</span>
+                <span className="text-sm text-slate-600">{reportData.microcurrentMinutes} phút</span>
               </div>
               <Progress value={microcurrentPercentage} className="h-3" />
             </div>
