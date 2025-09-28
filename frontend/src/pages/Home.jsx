@@ -204,10 +204,6 @@ const Home = () => {
               <Zap className="mr-2 h-4 w-4" />
               Kích hoạt Microcurrent
             </Button>
-            <Button variant="outline" className="w-full justify-start hover:bg-blue-50 hover:border-blue-300 transition-colors">
-              <Heart className="mr-2 h-4 w-4" />
-              Kiểm tra tín hiệu
-            </Button>
           </CardContent>
         </Card>
 
