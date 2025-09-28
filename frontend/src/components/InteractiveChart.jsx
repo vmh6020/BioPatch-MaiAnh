@@ -28,6 +28,38 @@ const InteractiveChart = ({
 
   const visibleData = data.slice(0, Math.floor(data.length / zoomLevel));
 
+  // Initialize animated heights
+  useEffect(() => {
+    if (!animated) return;
+    
+    const targetHeights = visibleData.map(item => 
+      ((item[dataKey] - minValue) / range) * 200 + 20
+    );
+    
+    if (!isInitialized) {
+      // Initial load animation
+      setAnimatedHeights(new Array(targetHeights.length).fill(20));
+      setIsInitialized(true);
+      
+      setTimeout(() => {
+        setAnimatedHeights(targetHeights);
+      }, 100);
+    } else {
+      // Update animation
+      setAnimatedHeights(targetHeights);
+    }
+  }, [data, zoomLevel, dataKey, minValue, range, animated, isInitialized, visibleData]);
+
+  // Auto-scroll for real-time data
+  useEffect(() => {
+    if (chartRef.current && animated) {
+      const shouldScroll = data.length > 12; // Auto-scroll when more than 12 data points
+      if (shouldScroll) {
+        chartRef.current.scrollLeft = chartRef.current.scrollWidth;
+      }
+    }
+  }, [data, animated]);
+
   const handleZoomIn = () => {
     if (zoomLevel < 4) setZoomLevel(zoomLevel * 2);
   };
