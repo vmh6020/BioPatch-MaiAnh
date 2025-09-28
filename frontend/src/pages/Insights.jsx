@@ -113,34 +113,16 @@ const Insights = () => {
         </TabsList>
 
         <TabsContent value="emg" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Activity className="h-5 w-5 text-blue-600" />
-                <span>Biểu đồ EMG - Điện cơ đồ</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between text-sm">
-                  <span>Mức co cơ trung bình: <strong>45.6 µV</strong></span>
-                  <span>Số đỉnh căng cơ: <strong>3</strong></span>
-                </div>
-                <SimpleLineChart 
-                  data={mockEMGData} 
-                  dataKey="value" 
-                  color="bg-blue-500"
-                  peaks={true}
-                />
-                <div className="bg-blue-50 p-3 rounded-lg">
-                  <p className="text-sm text-blue-800">
-                    <strong>Phân tích:</strong> Phát hiện 3 đỉnh căng cơ trong ngày, tập trung vào các khung giờ 04:00, 08:00 và 12:00. 
-                    Mức EMG ổn định ở các thời điểm còn lại.
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <InteractiveChart
+            data={mockEMGData}
+            dataKey="value"
+            color="bg-blue-500"
+            peaks={true}
+            title="Biểu đồ EMG - Điện cơ đồ"
+            icon={Activity}
+            unit=" µV"
+            analysis="Phát hiện 3 đỉnh căng cơ trong ngày, tập trung vào các khung giờ 04:00, 08:00 và 12:00. Mức EMG ổn định ở các thời điểm còn lại."
+          />
         </TabsContent>
 
         <TabsContent value="temperature" className="space-y-4">
