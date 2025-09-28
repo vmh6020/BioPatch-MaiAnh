@@ -7,8 +7,74 @@ import { Clock, Zap, Activity, BarChart3, RefreshCw } from 'lucide-react';
 import { mockTherapyReport } from '../mock';
 
 const TherapyReport = () => {
-  const tensPercentage = (mockTherapyReport.tensMinutes / mockTherapyReport.totalTherapyMinutes) * 100;
-  const microcurrentPercentage = (mockTherapyReport.microcurrentMinutes / mockTherapyReport.totalTherapyMinutes) * 100;
+  const [reportData, setReportData] = useState(mockTherapyReport);
+  const [lastUpdated, setLastUpdated] = useState(new Date());
+  const [isLoading, setIsLoading] = useState(false);
+
+  const tensPercentage = (reportData.tensMinutes / reportData.totalTherapyMinutes) * 100;
+  const microcurrentPercentage = (reportData.microcurrentMinutes / reportData.totalTherapyMinutes) * 100;
+
+  const fetchTherapyReport = async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/analytics/default-user');
+      if (response.ok) {
+        const data = await response.json();
+        
+        // Calculate therapy statistics from sessions
+        let totalTherapyMinutes = 0;
+        let tensMinutes = 0;
+        let microcurrentMinutes = 0;
+        let totalEffectiveness = 0;
+        let sessionCount = 0;
+
+        if (data.recent_sessions) {
+          data.recent_sessions.forEach(session => {
+            if (session.duration) {
+              totalTherapyMinutes += session.duration;
+              if (session.session_type === 'TENS') {
+                tensMinutes += session.duration;
+              } else if (session.session_type === 'Microcurrent') {
+                microcurrentMinutes += session.duration;
+              }
+              
+              if (session.effectiveness) {
+                totalEffectiveness += session.effectiveness;
+                sessionCount++;
+              }
+            }
+          });
+        }
+
+        // Update report data with real values if available
+        if (totalTherapyMinutes > 0) {
+          setReportData({
+            ...reportData,
+            totalTherapyMinutes,
+            tensMinutes,
+            microcurrentMinutes,
+            averageEffectiveness: sessionCount > 0 ? Math.round(totalEffectiveness / sessionCount) : reportData.averageEffectiveness,
+            lastUpdated: data.last_updated
+          });
+        }
+        
+        setLastUpdated(new Date());
+      }
+    } catch (error) {
+      console.error('Error fetching therapy report:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTherapyReport();
+    
+    // Set up polling for updates every 2 minutes
+    const interval = setInterval(fetchTherapyReport, 120000);
+    
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="space-y-6">
