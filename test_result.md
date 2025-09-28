@@ -101,3 +101,98 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Phát triển ứng dụng BioPatch - hệ thống giám sát và điều trị đau thông minh qua thiết bị BLE với các yêu cầu: 1) Frontend: BLE simulation, chart animations, AI suggestions với links tương tác. 2) Backend: API endpoints cho session storage, analytics, AI recommendations, user profile management với Gemini 2.5 Pro integration"
+
+backend:
+  - task: "Gemini 2.5 Pro AI Integration"
+    implemented: false
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Planning to integrate Gemini 2.5 Pro for AI recommendations with provided API key"
+
+  - task: "Session Storage API"
+    implemented: false
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Need POST /api/sessions endpoint for therapy session data"
+
+  - task: "Analytics API"
+    implemented: false
+    working: "NA" 
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Need GET /api/analytics/:userId for recovery data and charts"
+
+frontend:
+  - task: "BLE Device Simulation"
+    implemented: false
+    working: "NA"
+    file: "components/BLESimulation.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Need real-time BLE connection simulation with device status"
+
+  - task: "Chart Animations"
+    implemented: false
+    working: "NA"
+    file: "components/InteractiveChart.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "All charts (EMG, temperature, therapy activity) need smooth animations"
+
+  - task: "Interactive AI Suggestions"
+    implemented: false
+    working: "NA"
+    file: "pages/Recommendations.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "AI suggestions need clickable links opening modals with exercise guides"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "BLE Device Simulation"
+    - "Chart Animations" 
+    - "Interactive AI Suggestions"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Starting BioPatch development with focus on frontend BLE simulation and animations first, then Gemini AI integration. User provided Gemini API key and wants basic BLE simulation."
