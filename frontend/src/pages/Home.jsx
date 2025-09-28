@@ -59,63 +59,47 @@ const Home = () => {
       </div>
 
       {/* Recovery Score Card */}
-      <Card className="bg-gradient-to-r from-slate-50 to-slate-100">
+      <Card className="bg-gradient-to-r from-slate-50 via-blue-50 to-slate-100 animate-slide-up">
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>Điểm phục hồi hôm nay</span>
-            {getStatusIcon(mockRecoveryData.status)}
+            <div className="animate-bounce-soft">
+              {getStatusIcon(mockRecoveryData.status)}
+            </div>
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-end space-x-4">
             <div className="flex-1">
-              <div className={`text-6xl font-bold ${getScoreColor(mockRecoveryData.currentScore)}`}>
-                {mockRecoveryData.currentScore}
+              <div className={`text-6xl font-bold ${getScoreColor(mockRecoveryData.currentScore)} recovery-score-glow ${mockRecoveryData.status}`}>
+                <AnimatedCounter 
+                  target={mockRecoveryData.currentScore} 
+                  duration={2500}
+                />
               </div>
-              <div className="text-sm text-slate-600 mt-2">
-                Cải thiện {mockRecoveryData.dailyImprovement}% so với hôm qua
+              <div className="text-sm text-slate-600 mt-2 animate-slide-up">
+                Cải thiện <AnimatedCounter target={mockRecoveryData.dailyImprovement} suffix="%" duration={1500} />% so với hôm qua
               </div>
               <Progress 
                 value={mockRecoveryData.currentScore} 
-                className="mt-4 h-3"
+                className="mt-4 h-3 transition-all duration-1000"
+                style={{
+                  background: `linear-gradient(to right, 
+                    #10b981 0%, 
+                    #10b981 ${mockRecoveryData.currentScore}%, 
+                    #e2e8f0 ${mockRecoveryData.currentScore}%, 
+                    #e2e8f0 100%)`
+                }}
               />
             </div>
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <Button size="lg" className="bg-slate-900 hover:bg-slate-800">
+            <PainLevelDialog
+              trigger={
+                <Button size="lg" className="bg-slate-900 hover:bg-slate-800 transition-bounce animate-pulse-slow">
                   Cảm thấy thế nào?
                 </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Đánh giá mức độ đau</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <p className="text-sm text-slate-600 mb-4">
-                      Hãy đánh giá mức độ đau từ 0 (không đau) đến 10 (đau không chịu được)
-                    </p>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">
-                      {painLevel[0]}
-                    </div>
-                    <Slider
-                      value={painLevel}
-                      onValueChange={setPainLevel}
-                      max={10}
-                      step={1}
-                      className="w-full"
-                    />
-                    <div className="flex justify-between text-xs text-slate-500 mt-2">
-                      <span>Không đau</span>
-                      <span>Đau không chịu được</span>
-                    </div>
-                  </div>
-                  <Button onClick={handlePainSubmit} className="w-full">
-                    Ghi nhận
-                  </Button>
-                </div>
-              </DialogContent>
-            </Dialog>
+              }
+              onSubmit={handlePainSubmit}
+            />
           </div>
         </CardContent>
       </Card>
