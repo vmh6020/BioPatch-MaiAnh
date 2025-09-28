@@ -10,8 +10,7 @@ import PainLevelDialog from '../components/PainLevelDialog';
 import EnhancedAlertCard from '../components/EnhancedAlertCard';
 
 const Home = () => {
-  const [painLevel, setPainLevel] = useState([5]);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [alerts, setAlerts] = useState(mockAlerts);
 
   const getScoreColor = (score) => {
     if (score >= 80) return 'text-green-600';
