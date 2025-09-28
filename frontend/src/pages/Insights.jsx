@@ -435,17 +435,11 @@ const Insights = () => {
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <Zap className="h-5 w-5 text-purple-600" />
-                <span>Hoạt động & Dòng điện trị liệu</span>
+                <span>Hoạt động và trị liệu</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ActivityChart data={activityData} />
-              <div className="bg-purple-50 p-3 rounded-lg mt-4">
-                <p className="text-sm text-purple-800">
-                  <strong>Phân tích:</strong> AI tự động kích hoạt liệu pháp dựa trên mức độ hoạt động. 
-                  TENS được sử dụng khi hoạt động cao (giảm đau), Microcurrent khi nghỉ ngơi (phục hồi).
-                </p>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>
