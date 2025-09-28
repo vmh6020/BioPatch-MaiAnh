@@ -65,18 +65,103 @@ const Profile = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="age">Tuổi</Label>
+                  <Label htmlFor="fullName">Họ và tên</Label>
                   {isEditing ? (
                     <Input 
-                      id="age"
-                      type="number"
-                      value={profile.age}
-                      onChange={(e) => setProfile({...profile, age: parseInt(e.target.value)})}
+                      id="fullName"
+                      value={profile.fullName}
+                      onChange={(e) => setProfile({...profile, fullName: e.target.value})}
                     />
                   ) : (
-                    <div className="text-lg font-medium">{profile.age} tuổi</div>
+                    <div className="text-lg font-medium">{profile.fullName}</div>
                   )}
                 </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="age">Tuổi</Label>
+                    {isEditing ? (
+                      <Input 
+                        id="age"
+                        type="number"
+                        value={profile.age}
+                        onChange={(e) => setProfile({...profile, age: parseInt(e.target.value)})}
+                      />
+                    ) : (
+                      <div className="text-lg font-medium">{profile.age} tuổi</div>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="gender">Giới tính</Label>
+                    {isEditing ? (
+                      <Select 
+                        value={profile.gender}
+                        onValueChange={(value) => setProfile({...profile, gender: value})}
+                      >
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Nam">Nam</SelectItem>
+                          <SelectItem value="Nữ">Nữ</SelectItem>
+                          <SelectItem value="Khác">Khác</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <div className="text-lg font-medium">{profile.gender}</div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="height">Chiều cao (cm)</Label>
+                    {isEditing ? (
+                      <Input 
+                        id="height"
+                        type="number"
+                        value={profile.height}
+                        onChange={(e) => setProfile({...profile, height: parseInt(e.target.value)})}
+                      />
+                    ) : (
+                      <div className="text-lg font-medium">{profile.height} cm</div>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="weight">Cân nặng (kg)</Label>
+                    {isEditing ? (
+                      <Input 
+                        id="weight"
+                        type="number"
+                        value={profile.weight}
+                        onChange={(e) => setProfile({...profile, weight: parseInt(e.target.value)})}
+                      />
+                    ) : (
+                      <div className="text-lg font-medium">{profile.weight} kg</div>
+                    )}
+                  </div>
+                </div>
+
+                {/* BMI Calculation */}
+                {profile.height && profile.weight && (
+                  <div className="p-3 bg-blue-50 rounded-lg">
+                    <div className="text-sm text-blue-700 mb-1">Chỉ số BMI</div>
+                    <div className="text-lg font-bold text-blue-900">
+                      {(profile.weight / Math.pow(profile.height / 100, 2)).toFixed(1)}
+                    </div>
+                    <div className="text-xs text-blue-600">
+                      {(() => {
+                        const bmi = profile.weight / Math.pow(profile.height / 100, 2);
+                        if (bmi < 18.5) return 'Thiếu cân';
+                        if (bmi < 25) return 'Bình thường';
+                        if (bmi < 30) return 'Thừa cân';
+                        return 'Béo phì';
+                      })()}
+                    </div>
+                  </div>
+                )}
 
                 <div className="space-y-2">
                   <Label>Tình trạng sức khỏe</Label>
