@@ -421,7 +421,7 @@ const Insights = () => {
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <Thermometer className="h-5 w-5 text-amber-600" />
-                <span>Nhiệt độ & Viêm</span>
+                <span>Nhiệt độ vùng đau</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
